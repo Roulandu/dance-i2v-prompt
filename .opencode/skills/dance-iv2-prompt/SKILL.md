@@ -44,13 +44,13 @@ Recommend 2–3 suitable styles with one-line reasons, then show the complete co
 | 自信时尚 | 克制流动 | polished, precise, stylish | steady → mid angle/line showcase → crisp finish | mid line-display moment |
 | 街头酷感 | 沉稳锐利 | grounded, urban, sharp | build → heavy impact → hold → second impact → solid finish | mid planted stomp hit |
 | 俏皮活泼 | 弹性流行 | playful, quick, bright | bright steady → late acceleration → playful finish | final-phrase gesture acceleration |
-| 力量感 | 沉稳锐利 | weighted, decisive, impactful | escalating pressure → mid heavy爆发 → grounded finish | mid freeze hit |
+| 力量感 | 沉稳锐利 | weighted, decisive, impactful | escalating pressure → mid heavy burst → grounded finish | mid freeze hit |
 | 元气满满 | 弹性流行 | bright, bouncy, upward energy | high start → sustained bounce → late final surge | final-phrase overhead burst |
 | 韩系女团 | 弹性流行 | precise hand positions and clean accents | steady → mid point-choreo showcase → clean finish | mid hand-position sequence display |
 | 日系轻快 | 弹性流行 | light, buoyant, friendly | light buoyant → mid expansion → soft buoyant finish | mid expansive moment |
 | 冷艳气场 | 克制流动 | calm, controlled, cool | low steady → mid long-line display → cool finish | mid long-line hold |
 | 复古摇摆 | 复古摇摆 | shoulder-hip swing and vintage rhythm | continuous swing → turn showcase → return swing | three-step turn + shoulder-hip counter |
-| 电音律动 | 沉稳锐利（电音） | mechanical accents and stop-start energy | mechanical pulse → acceleration → dime-stop → restart explosion | dime-stop + sudden direction switch |
+| 电音律动 | 电音 | mechanical accents and stop-start energy | mechanical pulse → acceleration → dime-stop → restart explosion | dime-stop + sudden direction switch |
 | 甜美少女 | 弹性流行 | sweet expression and dense cute gestures | soft steady → mid sweet-gesture buildup → gentle finish | mid heart/face-frame gesture phrase |
 | 慵懒随性 | 松弛柔和 | relaxed groove; use only when requested | loose float → small swells → soft landing | gentle expansive moment |
 | 柔和节奏 | 松弛柔和 | fluid and soft; use only when requested | floating rise → mid flow peak → soft landing | mid flowing peak |
