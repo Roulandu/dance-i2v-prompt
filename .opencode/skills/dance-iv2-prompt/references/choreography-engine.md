@@ -277,11 +277,13 @@ For 短视频热舞, use `brief hit-and-release accent lasting less than half a 
 
 ### Accent distribution
 
+The climax accent lands at the selected archetype's designated position in its Structure Profile — not at a fixed mid-phrase slot. Sharp-heavy archetypes (沉稳锐利, 电音) freeze at their designated mid-late slot; 复古摇摆 peaks in the middle phrase; 弹性流行 peaks in the final phrase; flowing and soft archetypes hold a peak/showcase/expansive form otherwise. The timing always follows the selected archetype's structure profile.
+
 | Duration | First hit | Off-beat variation | Climax accent (archetype form) | Final accent |
 |---|---|---|---|---|
-| 6s | within 0–2s | within 2–4s | freeze (2–4s) for sharp/heavy; peak/share/expansive form otherwise | within 4–6s |
-| 10s | within 0–3s | within 3–6s | within 6–8s: freeze for sharp/heavy, peak/showcase otherwise | within 8–10s |
-| 15s | within 0–4s | within 4–8s | within 8–12s: freeze for sharp/heavy, peak/showcase otherwise | within 12–15s |
+| 6s | within 0–2s | within 2–4s | climax at the archetype's designated position (mid 2–4s for sharp/heavy, final 4–6s for 弹性流行, peak/showcase/expansive form otherwise) | within 4–6s |
+| 10s | within 0–3s | within 3–6s | climax at the archetype's designated position (mid 6–8s for sharp/heavy, 3–6s for 复古摇摆, final 8–10s for 弹性流行, peak/showcase form otherwise) | within 8–10s |
+| 15s | within 0–4s | within 4–8s | climax at the archetype's designated position (8–12s for sharp/heavy, 4–8s for 复古摇摆, final 12–15s for 弹性流行, peak/showcase form otherwise) | within 12–15s |
 
 Do not write `keeps moving nonstop` — it conflicts with the planned climax accent (a freeze for sharp/heavy archetypes, a sustained hold or peak for others). Write `maintains the base groove between intentional beat accents`.
 
@@ -318,7 +320,7 @@ Do not write `keeps moving nonstop` — it conflicts with the planned climax acc
 | 电音律动 | compact fast steps, heel-toe twist, sharp direction switch, step-turn-step, robot isolation steps | angular cuts, locked-arm accent, point-retract, rapid hand level changes, dime-stop or mechanical hit | focused; strongest stop-start contrast; use Popping-style hit-and-release |
 | 甜美少女 | light side step, toe tap, small cross, step-touch | heart, face frame, V-sign, soft clap, quick cheek wave | sweet with frequent soft smiles |
 | 慵懒随性 | loose transfer, relaxed side step, cross-behind, angle change | casual arm swing, one-hand pose, relaxed point, shoulder roll | relaxed but maintain the base groove |
-| 柔和节奏 | flowing side step, controlled transfer, toe point, half-turn | arm wave, open palms, wrist rotation, high-to-low sweep | calm and pleasant; still use full action totals |
+| 柔和节奏 | flowing side step, controlled transfer, toe point, half-turn | arm wave, open palms, wrist rotation, high-to-low sweep | calm and pleasant; keep the density consistent with the archetype's structure profile |
 | 短视频热舞 | wide stance, side-to-side rebound, alternating cross step, compact knee lift, feet-together bounce | camera point, open palm, wrist flick, cheek-level gesture, compact fists, overhead arm, two-hand center shapes | direct eye contact with changing playful expressions; micro-hits only, no full freeze or turn; strong early hook + loop-friendly final pose |
 
 ### Style vocabulary profiles
@@ -486,7 +488,7 @@ The connection words between actions carry half the style identity. Use the tran
 |---|---|---|
 | Bouncy / elastic | `rebounds into`, `springs into`, `bounces through`, `bounces into` | 弹性流行, 元气满满, 俏皮活泼, 短视频律动 |
 | Weighted impact | `loads into`, `drives into`, `plants into`, `impacts into`, `recovers into` | 沉稳锐利, 力量感, 街头酷感 |
-| Flowing | `flows into`, `dissolves into`, `bleeds into`, `melts into`, `continues into`, `glides into` | 克制流动, 柔和节奏, 冷艳气场, 慵懒随性 |
+| Flowing / gentle | `flows into`, `dissolves into`, `bleeds into`, `melts into`, `continues into`, `glides into` | 克制流动, 柔和节奏, 松弛柔和, 冷艳气场, 慵懒随性 |
 | Sharp / mechanical | `snaps into`, `locks into`, `cuts into`, `switches into`, `hits into` | 电音, 街头酷感, 力量感 |
 | Swing / circular | `rocks into`, `swings into`, `twists into`, `rolls into` | 复古摇摆, 慵懒随性 |
 | Generic (last resort) | `transitions into`, `changes into` | all styles — avoid where possible |
@@ -512,7 +514,7 @@ Adapt only what the image makes unsafe. Do not lower the overall sense of action
 - use controlled side steps, step-touch, toe taps, deliberate cross-behind steps, planted pivots, and small knee bends;
 - replace a jump with a heel-grounded rebound or sharp knee-rise accent;
 - avoid fast shuffles, wide slides, repeated hops, aggressive stomps, and rapid spins;
-- keep the selected duration's upper-body total so the result remains dense;
+- preserve density through controlled shoulder, arm, and head work without reducing the archetype's structure;
 - explicitly state `clear weight transfer keeps the heels stable`.
 
 ### Feet cropped or lower body partly hidden
@@ -528,7 +530,7 @@ Adapt only what the image makes unsafe. Do not lower the overall sense of action
 - avoid finger-detail-dependent sequences at the start;
 - begin with shoulder, elbow, and broad arm patterns;
 - introduce hand shapes only after the arms move into a clearly visible area;
-- preserve the selected duration's upper-body total using shoulder/head changes where needed.
+- preserve the upper-body density using shoulder and head changes where needed, following the archetype's structure profile.
 
 ### Narrow space or nearby obstacles
 

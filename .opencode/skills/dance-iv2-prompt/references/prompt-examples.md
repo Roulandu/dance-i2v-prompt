@@ -17,13 +17,13 @@ Use these examples only after analyzing the actual first frame and reading `chor
 
 ## Duration quick reference
 
-Never borrow timestamps or totals from another row.
+Never borrow timestamps, phrase structures, or word ranges from another row.
 
-| Duration | Required phrases | Lower body | Upper body | Direction/angle | English words |
-|---|---|---:|---:|---:|---:|
-| 6s | `0–2s`, `2–4s`, `4–6s` | 3–4 | 5–6 | 1–2 | 150–220 |
-| 10s | `0–3s`, `3–6s`, `6–8s`, `8–10s` | 4–6 | 6–8 | 2 | 190–270 |
-| 15s | `0–4s`, `4–8s`, `8–12s`, `12–15s` | 5–7 | 8–10 | 2–3 | 230–330 |
+| Duration | Required phrases | Structural beats | English words |
+|---|---|---|---:|
+| 6s | `0–2s`, `2–4s`, `4–6s` | 1 peak beat + 1 motif reprise | 150–220 |
+| 10s | `0–3s`, `3–6s`, `6–8s`, `8–10s` | 2 structural beats (build + payoff) | 190–270 |
+| 15s | `0–4s`, `4–8s`, `8–12s`, `12–15s` | 2–3 structural beats + layered variation | 230–330 |
 
 ## 6秒动感节奏：音乐同步
 
