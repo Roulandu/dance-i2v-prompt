@@ -11,10 +11,11 @@ Use this reference after the user has selected a style, audio mode, and supporte
 5. [Beat and pause grammar](#beat-and-pause-grammar)
 6. [Style archetypes](#style-archetypes)
 7. [Movement palette](#movement-palette)
-8. [First-frame adaptations](#first-frame-adaptations)
-9. [Camera binding](#camera-binding)
-10. [Prompt assembly](#prompt-assembly)
-11. [Validation checklist](#validation-checklist)
+8. [High-Risk Movement Substitutions](#high-risk-movement-substitutions)
+9. [First-frame adaptations](#first-frame-adaptations)
+10. [Camera binding](#camera-binding)
+11. [Prompt assembly](#prompt-assembly)
+12. [Validation checklist](#validation-checklist)
 
 ## Core model
 
@@ -317,6 +318,57 @@ Do not write `keeps moving nonstop` because it conflicts with the planned freeze
 | 柔和节奏 | flowing side step, controlled transfer, toe point, half-turn | arm wave, open palms, wrist rotation, high-to-low sweep | calm and pleasant; still use full action totals |
 | 短视频热舞 | wide stance, side-to-side rebound, alternating cross step, compact knee lift, feet-together bounce | camera point, open palm, wrist flick, cheek-level gesture, compact fists, overhead arm, two-hand center shapes | direct eye contact with changing playful expressions; micro-hits only, no full freeze or turn; strong early hook + loop-friendly final pose |
 
+### Style vocabulary profiles
+
+#### 弹性流行 / Bouncy Pop
+
+- **Signature moves:** side step → point-and-retract → open palm rebound; overhead open → swing down → cross-body arm change → wide finish; step-touch → shoulder bounce layer → quick direction switch.
+- **Transitions:** `rebounds into`, `springs into`, `bounces through`, `bounces into`.
+- **Spatial patterns:** mid-level mostly, rises to high at climax; lateral floor path with a final travel burst.
+- **Never does:** heavy stomps, pronounced body rolls, mechanical dime-stops, sharp angular hits, slow detached sweeps, purely cutesy gestures (this is energetic, not cute).
+
+#### 沉稳锐利 / Sharp & Grounded
+
+- **Signature moves:** stomp → rebound → chest hit with shoulder accent; cross-behind step → diagonal arm cut → planted lock; weighted side step → elbow accent → direction switch with hit.
+- **Transitions:** `loads into`, `drives into`, `plants into`, `impacts into`, `recovers into`.
+- **Spatial patterns:** low-center groove base, rises on hits; diagonal and lateral floor travel; mostly front-facing with sharp angle changes.
+- **Never does:** light bouncy hops, cute gestures, flowing body rolls, soft holds, wrist flicks, gentle sways, long flowing lines.
+
+#### 克制流动 / Controlled Flow
+
+- **Signature moves:** body roll from chest through hips → asymmetric arm sweep → weight release; long arm extension → wrist rotation finish → flowing transition into the next shape; side-to-side weight shift with hip drive → arm wave → angle change into a long line.
+- **Transitions:** `flows into`, `dissolves into`, `bleeds into`, `melts into`, `continues into`, `glides into`.
+- **Spatial patterns:** full vertical range for line showcases; 3/4 angle for silhouette; fluid arcing floor path.
+- **Never does:** sharp snaps, stomps, mechanical hits, dime-stops, cute/playful gestures, abrupt direction changes, bouncy hops.
+
+#### 复古摇摆 / Retro Swing
+
+- **Signature moves:** side-to-side swing with shoulder-hip counter → heel-toe twist → finger-snap gesture; three-step turn + arm wave through the turn → swing return; forward-back rock → alternating shoulder rolls → hip accent.
+- **Transitions:** `rocks into`, `swings into`, `twists into`, `rolls into`, `sways through`.
+- **Spatial patterns:** mid-level mostly; circular and side-to-side floor path; turn showcase uses full angles.
+- **Never does:** sharp freeze, mechanical hits, stomps, straight-line rigidity, cute idol gestures, body-roll emphasis, angular arm cuts.
+
+#### 松弛柔和 / Relaxed & Soft
+
+- **Signature moves:** sway + soft knee pulse → arm wave from shoulder → weight glide; high-to-low flowing sweep → gentle expansion → soft settle; side glide → gradual arm rise → soft hold with breathing.
+- **Transitions:** `glides into`, `sways into`, `softens into`, `settles into`, `gradually releases`, `melts into`.
+- **Spatial patterns:** full-body expansion and contraction; slow flowing floor path; soft angle changes.
+- **Never does:** stomps, sharp hits, fast switches, freeze, mechanical movement, bouncy hops, rapid gestures, angular shapes.
+
+#### 电音 / Electronic (Popping)
+
+- **Signature moves:** chest hit → release → traveling arm wave → dime-stop; robot isolation (shoulders + chest) → point-and-retract → angular cut → full mechanical hit; heel-toe twist → lock → sudden direction switch → reverse hit.
+- **Transitions:** `snaps into`, `locks into`, `cuts into`, `switches into`, `hits into`, `releases into`.
+- **Spatial patterns:** mid-low base level, locks on hits; sudden floor path changes; angular direction switches.
+- **Never does:** flowing sweeps, soft sways, bouncy light hops, cute gestures, body-roll emphasis, smooth transitions, gentle movement.
+
+#### 短视频律动 / Short-form Dance Challenge
+
+- **Signature moves:** wide-stance rebound → camera point → wrist flick → micro-hit; cross-step + compact knee lift → shoulder-level fists → release → bounce back; feet-together bounce → overhead arm → centered two-hand shape → brief hold.
+- **Transitions:** `flicks into`, `snaps into`, `bounces through`, `switches into`.
+- **Spatial patterns:** strictly front-facing; mid-level with high and low accents; no travel — vertical level changes only.
+- **Never does:** turns, side travel, 3/4 angles, long freezes, slow movement, body rolls, camera motion, flowing transitions.
+
 ## Movement palette
 
 Choose movements that fit the image and style. Do not use every item. Prefer precise action grammar over vague style names.
@@ -393,6 +445,35 @@ Prefer these concrete terms when the selected style matches:
 - `executes a chest hit on the snare then immediately releases into a continuous wave`;
 - `wrist-rolls into a clear lock, holds the freeze for a beat accent, then rebounds with a point`;
 - `delivers clean point choreography with precise hand positions while the knees keep the bounce alive`.
+
+### Archetype Quick-Pick Index
+
+Use these curated selections when building a prompt for each archetype. They are pulled from the palette above and tuned to each archetype's feel.
+
+- **弹性流行:** side step, step-touch, rebound step, quick direction switch; point-and-retract, open palms, shoulder bounce, overhead open; small hop (as knee-lift rebound).
+- **沉稳锐利:** stomp-rebound, cross-behind, weighted side step, planted lock; chest hit, fist pose, diagonal arm cut, elbow accent; low-center groove.
+- **克制流动:** flowing side step, weight glide, half-turn-pivot; body roll, asymmetric arm sweep, wrist rotation, long-line extension; arm wave.
+- **复古摇摆:** swing step, heel-toe twist, three-step turn, forward-back rock; arm wave, finger-snap gesture, shoulder roll, palms in small circles.
+- **松弛柔和:** side glide, toe point, controlled transfer; arm wave from shoulder, open palms, high-to-low sweep, gradual arm rise.
+- **电音:** compact fast steps, heel-toe twist, step-turn-step, direction switch; chest hit, dime-stop, angular cuts, point-retract, robot isolation.
+- **短视频律动:** wide stance, side-to-side rebound, cross-step + knee lift, feet-together bounce; camera point, wrist flick, cheek-level gesture, shoulder fists, overhead arm, centered two-hand shapes.
+
+## High-Risk Movement Substitutions
+
+Some movements frequently produce twisted limbs, sliding feet, distorted faces, or stiff posing in Grok Imagine output. Replace them with the safer, more reliable alternatives below. The substitutions keep the dance energetic while protecting visual quality.
+
+| High-risk move | Why it often looks bad | Safe substitutions (priority order) |
+|---|---|---|
+| Half-turn / half rotation | twisted torso, sliding feet, face deformation, clothing mix-ups | 1. **Body-angle change** — shoulder-led angle shift with clear weight transfer, feet barely move<br>2. **Pivot on planted foot** — single-foot pivot with visible prepare + recover<br>3. **Step-turn-step** — three-step turn, explicit weight on every step |
+| Jump / hop | unstable landing, elongated/distorted limbs, heels separate from floor unrealistically | 1. **Deep knee bend → rebound** — bend-spring, grounded with airborne feel<br>2. **Knee lift + planted stomp** (heavy styles) — impact without losing footing<br>3. **Relevé-style heel raise** (elegant/soft styles) — graceful, controlled |
+| X-arms freeze | stiff like a cross, flat shoulders, no layering | 1. **Asymmetric high-low arms** — one up, one down, dynamic<br>2. **One extended + one retracted** — actual tension across the body<br>3. **Angled shoulders, hands at different levels** — tilted line + height contrast |
+| Direct forward-point | ugly hand shape, stiff arm, odd perspective | 1. **Side-point with wrist rotation** — clean lines, natural wrist<br>2. **45° diagonal point** (up or down) — dynamic angle<br>3. **Point-and-retract with flick** — speed and recovery |
+| Both arms wide open | looks like calisthenics, flat, stiff | 1. **One arm high, one low** — height contrast<br>2. **One forward, one back** — depth contrast<br>3. **Open-close alternation** — rhythmic<br>4. **Shoulder-led open** — shoulders initiate, hands follow |
+| Cross step | feet collide, unstable center, leg distortion | 1. **Step-touch with clear weight transfer** — stable and clean<br>2. **Diagonal travel step** — directional and readable<br>3. **Cross-behind step** — safer than crossing in front |
+| Body roll | moderation risk, distorted spine | 1. **Shoulder-to-hip wave with fabric emphasis** — undulation described via fabric, not anatomy<br>2. **Weight-driven S-curve shift** — silhouette over muscle<br>3. **Spiral arm + body-angle change** — visual flow without anatomical emphasis |
+| Stomp | foot deformation, footwear damage, unnatural impact | 1. **Weighted plant with knee bend** — heavy feel, controlled<br>2. **Heel-toe rock with emphasis** — rhythmic and weighty<br>3. **Knee drive into planted step** — impact via the knee line |
+
+Use the substitution whenever the source frame or style makes the high-risk move unsafe. Adjust the substitute to the archetype's vocabulary (e.g., 克制流动 uses "Relevé-style heel raise", 电音 uses "step-turn-step", 弹性流行 uses "body-angle change").
 
 ## First-frame adaptations
 
