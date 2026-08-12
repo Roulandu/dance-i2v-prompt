@@ -6,32 +6,34 @@ Use this reference after the user has selected a style, audio mode, and supporte
 
 1. [Core model](#core-model)
 2. [Duration profiles](#duration-profiles)
-3. [Motion realism grammar](#motion-realism-grammar)
-4. [Beat and pause grammar](#beat-and-pause-grammar)
-5. [Style archetypes](#style-archetypes)
-6. [Movement palette](#movement-palette)
-7. [First-frame adaptations](#first-frame-adaptations)
-8. [Camera binding](#camera-binding)
-9. [Prompt assembly](#prompt-assembly)
-10. [Validation checklist](#validation-checklist)
+3. [Archetype structure profiles](#archetype-structure-profiles)
+4. [Motion realism grammar](#motion-realism-grammar)
+5. [Beat and pause grammar](#beat-and-pause-grammar)
+6. [Style archetypes](#style-archetypes)
+7. [Movement palette](#movement-palette)
+8. [First-frame adaptations](#first-frame-adaptations)
+9. [Camera binding](#camera-binding)
+10. [Prompt assembly](#prompt-assembly)
+11. [Validation checklist](#validation-checklist)
 
 ## Core model
 
-Build the dance from five interacting layers rather than separate upper- and lower-body lists:
+Build the dance from six interacting layers rather than separate upper- and lower-body lists:
 
 1. **Base groove:** continuous knee rebound, grounded weight exchange, and subtle shoulder response.
-2. **Footwork path:** use the lower-body total from the selected duration profile.
-3. **Gesture path:** use the upper-body total from the selected duration profile.
+2. **Footwork path:** use the lower-body actions prioritized by the selected archetype structure profile.
+3. **Gesture path:** use the upper-body actions prioritized by the selected archetype structure profile.
 4. **Accent path:** at least two strong hits; use one freeze-restart event for standard styles or 2–3 sub-half-beat hit-and-release accents for 短视频热舞.
 5. **Momentum path:** preparation, force, follow-through, balance recovery, and fabric settling.
+6. **Dynamic contour:** the overall energy shape of the whole clip — build, peak, release, rest. Determined by the archetype structure profile, not by a uniform formula. Every prompt opens with one sentence describing the contour.
 
-Keep the base groove alive between named actions. Follow the selected duration's variation cadence, but never replace grounded continuity with random motion switching.
+Keep the base groove alive between named actions. Follow the selected duration's phrase structure, but never replace grounded continuity with random motion switching.
 
 Use one recurring motif. Introduce it in the first phrase and reprise it once in the final phrase with a changed direction, hand level, speed, force, or body angle. This creates choreography rather than an exact loop.
 
 ### Short-form dance override
 
-When the selected style is 短视频热舞, keep the duration profile's timestamps and action totals but override these default events:
+When the selected style is 短视频热舞, keep the duration profile's timestamps but override these default events:
 
 - whenever a profile calls for a one-beat freeze, use a pose hit lasting less than half a beat and release immediately;
 - keep knee bounce, hip rhythm, and subtle shoulder response alive through every hand pose;
@@ -51,111 +53,146 @@ Do not change these overrides based on duration. Use this explicit short-form du
 | 10s | `0–3` open groove + early hook, `3–6` gesture/step variation, `6–8` fast rebound, `8–10` motif reprise near opening energy | 3 | wide stance → cross-step/knee lift → feet-together bounce → wide finish |
 | 15s | `0–4` establish + early hook, `4–8` sustained groove, `8–12` second gesture phrase, `12–15` accelerated reprise near opening energy | 3 | wide stance → lateral rebound → cross-step/knee lift → feet-together bounce → reverse motif → wide finish |
 
-All three durations keep the standard duration profile's action totals and word ranges. Never make the 6-second version a clipped 10-second prompt or make the 15-second version repeat the 10-second ending.
+All three durations keep the standard duration profile's phrase boundaries and word ranges. Never make the 6-second version a clipped 10-second prompt or make the 15-second version repeat the 10-second ending.
 
 ## Duration profiles
 
-Select exactly one profile. Do not mix timestamp structures or action totals across durations.
+Select exactly one profile. Do not mix timestamp structures or structural beats across durations.
 
-| Duration | Phrases | Lower-body total | Upper-body total | Direction/angle total | Variation cadence | English length |
-|---|---|---:|---:|---:|---|---:|
-| 6s | `0–2`, `2–4`, `4–6` | 3–4 | 5–6 | 1–2 | every 1–1.5s | 150–220 words |
-| 10s | `0–3`, `3–6`, `6–8`, `8–10` | 4–6 | 6–8 | 2 | every 1.25–2s | 190–270 words |
-| 15s | `0–4`, `4–8`, `8–12`, `12–15` | 5–7 | 8–10 | 2–3 | every 1.5–2.5s | 230–330 words |
+| Duration | Phrases | Structural beats | English length |
+|---|---|---|---:|
+| 6s | `0–2s`, `2–4s`, `4–6s` | 1 peak beat + 1 motif reprise | 150–220 words |
+| 10s | `0–3s`, `3–6s`, `6–8s`, `8–10s` | 2 structural beats (build + payoff) | 190–270 words |
+| 15s | `0–4s`, `4–8s`, `8–12s`, `12–15s` | 2–3 structural beats + layered variation | 230–330 words |
 
-### 6-second profile
-
-Keep the choreography dense but readable. Do not compress the 15-second sequence into frantic action switching.
-
-Use an exact phrase budget: lower body `1 / 2 / 1`; upper body `2 / 2 / 1–2`. A turn, pivot, rebound, weight rock, hop, or changed step pattern counts toward the lower-body total. Each visible hand shape, arm path, shoulder accent, or head accent counts toward the upper-body total. Do not hide extra actions in compound verbs.
-
-**0–2 seconds — establish groove and first hit**
-
-- begin immediately with the base groove;
-- use 1 lower-body change and 2 upper-body changes;
-- introduce the motif;
-- land the first synchronized hand-and-foot hit on a strong beat.
-
-Shape: `starts immediately with [groove + step] while [gesture 1] changes into [gesture 2], landing the first synchronized hit on the strong beat`
-
-**2–4 seconds — layer, feature, and freeze**
-
-- use 1–2 lower-body changes and 2 upper-body changes;
-- add 1–2 direction or body-angle changes;
-- prepare and execute one compact style-appropriate feature move;
-- add a quick off-beat accent within the layered movement;
-- recover balance and strike the one-beat freeze near the end of the phrase.
-
-Shape: `transitions into [layered step and gestures], loads weight into [compact feature], recovers balance, then hits a one-beat sharp freeze`
-
-**4–6 seconds — restart, varied reprise, and settle**
-
-- restart on the next beat with feet, knee rebound, and an opposing gesture together;
-- use 1 lower-body change and 1–2 upper-body changes;
-- reprise the opening motif with a visible variation;
-- land the final strong-beat accent, hold half a beat, and settle naturally.
-
-The restart and varied motif reprise must be one combined lower-body change. Do not add a toe tap, extra step pattern, or additional pivot in this final phrase.
-
-Shape: `rebounds immediately into [restart], reprises the motif with [variation], lands the final accent, holds half a beat, and settles`
-
-### 10-second profile
-
-Use four compact phrases while preserving full preparation and recovery.
-
-**0–3 seconds — establish groove and first hit**
-
-- use 1–2 lower-body changes and 2 upper-body changes;
-- introduce the motif and land the first synchronized strong-beat hit.
-
-**3–6 seconds — travel and off-beat variation**
-
-- use 1–2 lower-body changes and 2 upper-body changes;
-- add the first direction change;
-- layer an off-beat hand, shoulder, or head accent over the footwork.
-
-**6–8 seconds — feature, freeze, and restart**
-
-- use 1 lower-body change and 1–2 upper-body changes;
-- add the second direction or angle change through a safe feature move;
-- show preparation, execution, landing, and balance recovery;
-- hit the one-beat freeze and restart all active layers on the next beat.
-
-**8–10 seconds — varied reprise and settle**
-
-- use 1 lower-body change and 1–2 upper-body changes;
-- briefly accelerate either feet or hands;
-- reprise the motif with a clear variation;
-- land the final accent, hold half a beat, and settle naturally.
-
-### 15-second profile
-
-**0–4 seconds — establish groove and identity**
-
-- begin immediately from the exact first frame;
-- use 1–2 lower-body changes and 2 upper-body changes;
-- introduce the motif and land the first synchronized strong-beat hit.
-
-**4–8 seconds — travel and layer actions**
-
-- use 2 lower-body changes and 2–3 upper-body changes;
-- coordinate different upper- and lower-body rhythms;
-- add an off-beat accent or double-time hand sequence.
-
-**8–12 seconds — feature, freeze, and restart**
-
-- prepare and execute one controlled half-turn, small hop, or style-specific feature move;
-- keep the arms changing during the feature;
-- recover balance, hit the one-beat freeze, then rebound on the next beat.
-
-**12–15 seconds — accelerate, reprise, and settle**
-
-- use 1–2 lower-body changes and 2–3 upper-body changes;
-- briefly accelerate either feet or hands;
-- reprise the motif with a clear variation;
-- land the final accent, hold half a beat, and settle naturally.
+> **Duration profiles are time-segment skeletons only.** The phrase boundaries (above) define when each structural beat lands. The actual action density, energy level, and choreographic role of each phrase are set by the selected archetype's Structure Profile — do not impose a uniform per-phrase quota. For 6s, keep choreography compact but readable: approx **build 1 / peak 2 / settle 1** structure with no frantic action stacking.
 
 For every duration, avoid a static pose before the first movement. The freeze is a choreographic accent, not a dead frame: the pose is sharp while breathing, expression, hair, and fabric remain physically alive.
+
+## Archetype Structure Profiles
+
+Each archetype has its own dynamic contour, climax shape, freeze strategy, feature-move type, and density allocation. Do NOT apply a universal four-phase template. Use the duration profile only to define phrase boundaries; the structural role and density of each phrase come from the archetype profile below.
+
+### 弹性流行 / Bouncy Pop
+
+- **Core feel:** light, bouncy, upward energy that gains momentum toward the end
+- **Dynamic contour:** low-start build → steady ramp → late acceleration → bright settle
+- **Climax position:** final phrase (6s: 4–6s, 10s: 8–10s, 15s: 12–15s)
+- **Climax shape:** accelerating gestures + upward energy + arms high/wide
+- **Freeze strategy:** no full freeze — final accent + half-beat elastic hold + bouncy settle
+- **Feature move:** light hop-rebound / quick direction switch / double-time hand sequence
+- **Density guide (15s):** 0–4s low-medium; 4–8s medium; 8–12s medium-high ramp-up; 12–15s high-density peak
+- **Rhythmic feel:** gets denser toward the end, front-loaded build with a sprint-finish quality
+
+**Phrase-by-phrase structural role (15s):**
+- 0–4s — **Establish & introduce motif:** groove-first, fewer actions, establish bouncy quality and the signature motif
+- 4–8s — **Build & travel:** start moving sideways, add layers, off-beat variation
+- 8–12s — **Ramp up:** density increases, actions accelerate, build energy for the final phrase
+- 12–15s — **Peak & bright settle:** highest density, big arm gestures, upward energy, final hold with elastic bounce
+
+### 沉稳锐利 / Sharp & Grounded
+
+- **Core feel:** weighted, with hit-and-rebound as the core contrast
+- **Dynamic contour:** grounded build → heavy impact → hold → second impact → solid finish
+- **Climax position:** mid-late (15s: 8–12s, 10s: 6–8s, 6s: 2–4s)
+- **Climax shape:** planted stomp / chest hit + one-beat sharp freeze + immediate rebound
+- **Freeze strategy:** KEEP the full freeze — this is the archetype where the freeze makes sense as a signature
+- **Feature move:** planted half-turn / stomp-rebound / step-turn-step
+- **Density guide (15s):** 0–4s medium (building weight); 4–8s medium (building tension); 8–12s high (impact, frozen, restart); 12–15s medium-high (second impact + finish)
+- **Rhythmic feel:** heavy downbeats, hit-and-release, weight contrast, alternating build and impact
+
+**Phrase-by-phrase structural role (15s):**
+- 0–4s — **Establish weight & identity:** low-center pulse, weighted steps, first planted hit
+- 4–8s — **Travel & build tension:** cross-behind, diagonal steps, off-beat accent, prepare for the feature
+- 8–12s — **Feature, freeze, restart:** heavy impact, one-beat freeze, rebound on the next beat — THE CLIMAX
+- 12–15s — **Second impact & grounded finish:** reprise motif with greater weight, final side hit, heavy settle
+
+### 克制流动 / Controlled Flow
+
+- **Core feel:** continuous, soft-edged, flowing like water; polished and energetic
+- **Dynamic contour:** rise → continuous flow → mid body-roll peak → flowing finish
+- **Climax position:** mid-late (15s: 8–12s, 10s: 6–8s)
+- **Climax shape:** continuous body roll + dynamic weight shift + long arm lines
+- **Freeze strategy:** no sharp freeze — use a soft hold / prolonged accent; flow continues throughout
+- **Feature move:** dynamic half-turn with continuous body roll / asymmetric long-line sweep
+- **Density guide (15s):** 0–4s low-medium (rising); 4–8s medium (flowing); 8–12s high (body-roll peak); 12–15s medium (flowing down to settle)
+- **Rhythmic feel:** continuous, soft-edged, undulating, energy moves through the body rather than hitting
+
+**Key structural rule:** use flowing connection words between actions — `dissolves into`, `bleeds into`, `flows into`, `melts into`, `continues into`, `glides into`. Avoid `changes into` and `snaps into`.
+
+**Phrase-by-phrase structural role (15s):**
+- 0–4s — **Rise & establish flow:** smooth groove, flowing arm patterns, establish long-line quality
+- 4–8s — **Build & weave:** side-to-side flow with asymmetric arms, body-roll buildup, angle change
+- 8–12s — **Body-roll peak & line showcase:** dynamic half-turn with continuous roll through the body, peak of energy, long asymmetric lines
+- 12–15s — **Release & flowing finish:** gradually open, reprise motif in flowing variation, soft settle with fabric continuing
+
+### 复古摇摆 / Retro Swing
+
+- **Core feel:** syncopated, shoulder-hip counter-rhythm, circular movement, relaxed and buoyant
+- **Dynamic contour:** buoyant swing → turn showcase → return swing
+- **Climax position:** middle phrase (15s: 4–8s, 10s: 3–6s, 6s: 2–4s)
+- **Climax shape:** three-step turn + shoulder-hip counter-rhythm + fabric flare
+- **Freeze strategy:** no sharp freeze — pose hold with swing continuing in the hips; the swing never stops
+- **Feature move:** three-step turn / heel-toe twist sequence / shoulder-hip counter showcase
+- **Density guide (15s):** uniform medium density; swing groove constant; turn showcase adds visual intensity in the middle
+- **Rhythmic feel:** syncopation, shoulder-hip counter-rhythm, circular floor paths, swing never stops
+
+**Key structural rule:** base groove is side-to-side swing + shoulder-hip counter — it never stops. All named actions layer on top of the swing; they do not replace it.
+
+**Phrase-by-phrase structural role (15s):**
+- 0–4s — **Establish swing & motif:** side-to-side swing with shoulder-hip counter, introduce the motif (heel-toe twist or finger-snap gesture)
+- 4–8s — **Turn showcase & fabric flare:** three-step turn, arm wave through the turn, fabric flares, shoulder-hip rhythm continues throughout
+- 8–12s — **Return swing & variation:** swing returns to front, new gesture variation, alternating shoulder rolls
+- 12–15s — **Swing reprise & buoyant finish:** reprise the opening motif with variation, buoyant settle with swing continuing through the last beat
+
+### 松弛柔和 / Relaxed & Soft
+
+- **Core feel:** continuous, lagging, soft, breathing — never static
+- **Dynamic contour:** float → small swells → open → soft landing
+- **Climax position:** mid-late expansive moment (15s: 8–12s)
+- **Climax shape:** expansive arm sweep + body angle change + soft hold (an expansive moment, not an explosion)
+- **Freeze strategy:** no freeze — slow hold / sustained expansion; breathing continues through the hold
+- **Feature move:** controlled angle change with flowing arms / gentle weight release / gradual arm sweep
+- **Density guide (15s):** overall low density but continuous; slightly more during the expansive middle-late phrase; quality over quantity
+- **Rhythmic feel:** slow, soft-edged, breath-like, no hard accents, lag and follow-through
+
+**Key structural rule:** never use sharp-edged words — no `sharp`, `snaps`, `stomps`, `hits`, `bouncy`, `fast`, `quick`, `punchy`. Use `glides`, `flows`, `sways`, `settles`, `soft accents`, `gentle`, `gradual`.
+
+**Phrase-by-phrase structural role (15s):**
+- 0–4s — **Float & establish softness:** gentle sway, soft knee pulse, flowing arm patterns, establish relaxed quality
+- 4–8s — **Small swells & gradual build:** side glide with arm wave, weight shifts, subtle shoulder roll, gentle increase in range
+- 8–12s — **Expansive peak:** wide flowing arm sweep with body angle change, soft sustained hold, fabric flows and settles
+- 12–15s — **Soft landing & release:** gradually return, reprise the opening motif in softer form, gentle settle
+
+### 电音 / Electronic (Popping)
+
+- **Core feel:** strong contrast — instantly tight on hit, instantly loose on release; stop-start is the core; mechanical
+- **Dynamic contour:** mechanical pulse → acceleration → dime-stop → restart explosion
+- **Climax position:** mid-late (15s: 8–12s, 10s: 6–8s)
+- **Climax shape:** mechanical freeze / dime-stop → sudden direction switch → double-time restart
+- **Freeze strategy:** KEEP the freeze, but as a mechanical dime-stop — this is the soul of Popping / electronic dance
+- **Feature move:** step-turn-step robot / stop-start direction switch / full-body mechanical hit
+- **Density guide (15s):** 0–4s low-medium (pulsing); 4–8s medium (accelerating); 8–12s high (hit + dime-stop + restart); 12–15s high (explosive restart + finish)
+- **Rhythmic feel:** strong stop-start contrast, hit-then-release, mechanical pulse, dime-stop as climax
+
+**Phrase-by-phrase structural role (15s):**
+- 0–4s — **Establish pulse & identity:** compact knee pulse, mechanical foot pressure, first chest hit + release, arm wave
+- 4–8s — **Accelerate & layer:** faster compact steps, angular arm cuts, robot isolations, build toward dime-stop
+- 8–12s — **Dime-stop & restart:** full mechanical hit, dime-stop freeze, sudden direction switch, explosive restart on the next beat — CLIMAX
+- 12–15s — **Explosive finish & mechanical settle:** rapid direction changes, accelerated hand cuts, final locked hit, settle with residual tension release
+
+### 短视频律动 / Short-form Dance Challenge
+
+- **Core feel:** fast, bouncy, attention-grabbing, front-facing, loop-friendly
+- **Dynamic contour:** strong hook → build → dense micro-hits → loop return
+- **Climax position:** opening 1–1.5s (hook) + middle dense hits
+- **Climax shape:** opening explosive hit → 2–3 micro hit-and-release → loop-friendly ending
+- **Freeze strategy:** no full freeze — only sub-half-beat micro-hits that release immediately back into the groove
+- **Feature move:** frontal wide-stance change / cross-step + knee lift combination / feet-together bounce with centered hand shape
+- **Density guide:** high density throughout; opening hook is densest; middle builds; ending matches opening energy
+- **Rhythmic feel:** 128–132 BPM, bouncy, hit-and-release, front-facing only
+
+**Key rules (kept from the existing short-form spec):** completely locked camera, no turns, strong early hook within 1–1.5s, loop-friendly ending, facial expression as part of the choreography, lower the phone first for mirror-selfie sources.
 
 ## Motion realism grammar
 
