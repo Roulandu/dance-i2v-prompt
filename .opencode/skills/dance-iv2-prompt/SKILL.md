@@ -107,7 +107,7 @@ Every final prompt must contain:
 - Specific lower-body / upper-body / direction-change totals are not validated as hard quotas. Density follows the archetype's structure profile.
 - 短视频热舞 retains all its specialized rules (micro-hits, locked camera, early hook, loop-friendly ending) as part of the 短视频律动 archetype structure, not as universal defaults.
 
-These are choreography totals, not separate lists. Bind upper and lower body inside each phrase with constructions such as `while`, `layered with`, `on the same beat`, and `as she shifts weight`.
+These are unified choreography phrases, not separate upper-body and lower-body inventories. Bind upper and lower body inside each phrase with constructions such as `while`, `layered with`, `on the same beat`, and `as she shifts weight`.
 
 Allow one opening motif to return once near the end only when its direction, hand position, speed, level, or force changes. Ban exact repeated loops.
 
@@ -117,11 +117,12 @@ Target the English word range from the selected duration profile. Use this order
 
 1. exact-first-frame instruction and selected dance style;
 2. audio mode and rhythmic character;
-3. continuous base groove;
-4. all duration-specific timestamped choreography phrases;
-5. weight, momentum, recovery, and clothing physics;
-6. facial expression and stable camera;
-7. preservation and concise failure-prevention constraints.
+3. dynamic contour sentence (overall energy shape);
+4. continuous base groove;
+5. all duration-specific timestamped choreography phrases;
+6. weight, momentum, recovery, and clothing physics;
+7. facial expression and stable camera;
+8. preservation and concise failure-prevention constraints.
 
 Always begin with:
 
@@ -137,13 +138,13 @@ Use English only inside the English prompt. Do not include counts, validation co
 
 ### 音乐同步
 
-Describe a style-matched, clear 4/4 beat within the archetype tempo range. Bind movement accents to the kick or snare. Include one short musical break that matches the sharp freeze, then restart the feet, knee rebound, and opposing hand gesture together on the next beat.
+Describe a style-matched, clear 4/4 beat within the archetype tempo range. Bind movement accents to the kick or snare. For sharp/heavy archetypes (沉稳锐利, 力量感, 电音), include one short musical break that matches the sharp freeze, then restart the feet, knee rebound, and opposing hand gesture together on the next beat. For flowing/swing/soft archetypes (克制流动, 复古摇摆, 松弛柔和), shape the music to match a sustained peak, turn showcase, or expansive moment instead — no break, no freeze.
 
 For 短视频热舞, use a punchy 128–132 BPM dance-pop/K-pop challenge beat. Do not insert a musical break or full freeze. Bind 2–3 brief pose hits to the kick/snare and release each immediately back into the continuous groove.
 
 ### 仅动作
 
-Do not request music or sound. Describe a steady implied 4/4 pulse and use phrases such as `on the strong beat`, `off-beat accent`, `one-beat sharp freeze`, and `rebounds immediately on the next beat`.
+Do not request music or sound. Describe a steady implied 4/4 pulse and use phrases such as `on the strong beat`, `off-beat accent`, and `rebounds immediately on the next beat`. For sharp/heavy archetypes (沉稳锐利, 力量感, 电音) include `one-beat sharp freeze`; for flowing styles use `sustained peak hold`; for retro swing use `continuous swing roll`; for soft styles use `soft accent and release`.
 
 For 短视频热舞, replace `one-beat sharp freeze` with `brief hit-and-release accent lasting less than half a beat`; explicitly keep the knees and hips pulsing through every hand pose.
 
@@ -186,9 +187,9 @@ The English version is the recommended generation prompt. The Chinese version is
 - Generating before style selection.
 - Omitting audio-mode selection or silently choosing motion-only.
 - Ignoring an explicit 6s/10s/15s request, or failing to default to 15s when duration is omitted.
-- Mixing timestamps, action totals, or word ranges from different duration profiles.
+- Mixing timestamps, phrase structure/density profiles, or word ranges from different duration profiles.
 - Writing lower-body and upper-body actions as two unrelated inventories.
-- Reducing action density below the required totals.
+- Diluting action density below the archetype's structure profile — each phrase needs enough movement to serve its structural role.
 - Filling the selected duration with random actions that lack a base groove.
 - Demanding constant change with no preparation, follow-through, or recovery.
 - Treating all repetition as failure; a varied motif return is valid choreography.
