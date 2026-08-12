@@ -2,6 +2,8 @@
 
 Use this reference after the user has selected a style, audio mode, and supported duration. It converts action-rich descriptions into continuous, beat-driven choreography for a 6-, 10-, or 15-second Grok Imagine 1.5 image-to-video clip.
 
+> **时间戳说明**：本文档中的时间分段（如 0-4s、4-8s）是**编排顺序标记**，用于组织动作的先后关系，**不是模型精确执行的秒数**。I2V 模型按文本顺序生成动作序列，不进行精确计时。在最终 prompt 中，时间分段必须转换为叙事顺序词（`She opens with...`、`Then she...`、`In the final moments...`），不写精确秒数。
+
 ## Contents
 
 1. [Core model](#core-model)
@@ -28,6 +30,7 @@ Build the dance from six interacting layers rather than separate upper- and lowe
 3. **Gesture path:** use the upper-body actions prioritized by the selected archetype structure profile.
 4. **Accent path:** at least two strong hits; the accent form follows the archetype — one freeze-restart event for freeze-keeping archetypes (沉稳锐利, 力量感, 电音), sub-half-beat hit-and-release accents for 短视频律动, and climax accents shaped by the archetype structure profile for all others (bouncy elastic hold, sustained flow peak, turn showcase, soft expansive hold).
 5. **Momentum path:** preparation, force, follow-through, balance recovery, and fabric settling.
+5. **Groove/accent strategy:** determined by the archetype — Groove-dominant (accents layered within continuous flow, applicable to 弹性流行, 克制流动, 复古摇摆, 松弛柔和, 短视频律动) or Accent-dominant (freeze-restart as core contrast, applicable to 沉稳锐利, 电音). This strategy determines whether the prompt emphasizes "the groove never stops" or "the stop-start contrast."
 6. **Dynamic contour:** the overall energy shape of the whole clip — build, peak, release, rest. Determined by the archetype structure profile, not by a uniform formula. Every prompt opens with one sentence describing the contour.
 
 Keep the base groove alive between named actions. Follow the selected duration's phrase structure, but never replace grounded continuity with random motion switching.
@@ -291,15 +294,16 @@ Do not write `keeps moving nonstop` — it conflicts with the planned climax acc
 
 ### Archetype defaults
 
-| Archetype | Tempo guidance | Base groove | Motion quality | Feature move | Camera |
+| Archetype | Tempo guidance | Base groove | Motion quality | Feature move | Camera | Strategy |
+|---|---|---|---:|---|
 |---|---:|---|---|---|---|
-| 弹性流行 | 112–124 BPM | springy knee bounce + light weight exchange | bouncy, quick, bright | light hop or clean half-turn | stable front wide |
-| 沉稳锐利 | 100–116 BPM | grounded knee pulse + weighted steps | sharp, decisive, controlled | planted half-turn or stomp-rebound | stable front wide, optional slight low angle |
-| 沉稳锐利（电音） | 122–128 BPM | compact pulse + precise foot taps | mechanical accents with physical recovery | step-turn-step or stop-start direction switch | stable front wide |
-| 克制流动 | 114–124 BPM | strong active knee rebound + continuous dynamic weight transfer with pronounced hip drive and body rolls that create clear curves | energetic, polished, continuous high drive | dynamic half-turn or continuous body-roll feature with rebound | one slow front-to-3/4 arc allowed |
-| 复古摇摆 | 108–116 BPM | side-to-side swing + shoulder-hip counter rhythm | buoyant, circular, relaxed | three-step turn | subtle side tracking |
-| 松弛柔和 | 90–104 BPM | loose weight sway + soft knee pulse | relaxed but continuously dancing | small angle change, no explosive jump | stable front wide |
-| 短视频律动 | 128–132 BPM | continuous knee bounce + side-to-side hip groove + shoulder response | playful, fast, elastic, hit-and-release | frontal wide stance, cross-step/knee lift, or feet-together rebound | completely locked front wide |
+| 弹性流行 | 112–124 BPM | springy knee bounce + light weight exchange | bouncy, quick, bright | light hop or clean half-turn | stable front wide | Groove 主导 |
+| 沉稳锐利 | 100–116 BPM | grounded knee pulse + weighted steps | sharp, decisive, controlled | planted half-turn or stomp-rebound | stable front wide, optional slight low angle | Accent 主导 |
+| 沉稳锐利（电音） | 122–128 BPM | compact pulse + precise foot taps | mechanical accents with physical recovery | step-turn-step or stop-start direction switch | stable front wide | Accent 主导 |
+| 克制流动 | 114–124 BPM | strong active knee rebound + continuous dynamic weight transfer with pronounced hip drive and body rolls that create clear curves | energetic, polished, continuous high drive | dynamic half-turn or continuous body-roll feature with rebound | one slow front-to-3/4 arc allowed | Groove 主导 |
+| 复古摇摆 | 108–116 BPM | side-to-side swing + shoulder-hip counter rhythm | buoyant, circular, relaxed | three-step turn | subtle side tracking | Groove 主导 |
+| 松弛柔和 | 90–104 BPM | loose weight sway + soft knee pulse | relaxed but continuously dancing | small angle change, no explosive jump | stable front wide | Groove 主导 |
+| 短视频律动 | 128–132 BPM | continuous knee bounce + side-to-side hip groove + shoulder response | playful, fast, elastic, hit-and-release | frontal wide stance, cross-step/knee lift, or feet-together rebound | completely locked front wide | Groove 主导 |
 
 ### Style modifiers
 
@@ -591,20 +595,20 @@ Choreography reads richer when it moves through vertical levels, floor patterns,
 
 Use this semantic order; write natural prose rather than headings if the result reads more smoothly:
 
-1. exact first frame + selected duration + selected style;
+1. 先行锚定：exact first frame + identity preservation + selected duration + selected style;
 2. music-sync or implied-pulse sentence;
 3. dynamic contour sentence (one sentence describing the clip's overall energy shape);
 4. base groove sentence (concrete action grammar — low-center bounce, continuous knee rebound, grounded groove — not vague "dancing");
-5. every timestamped phrase from the duration profile, each filled by the archetype's structural role and using style-matched connection words (bind upper and lower body);
+5. every sequential phrase from the duration profile, each filled by the archetype's structural role and using style-matched connection words (bind upper and lower body);
 6. spatial design note (one or two clauses: level changes, angle purpose);
 7. physical realism + clothing response;
 8. expression + camera;
-9. preservation + failure prevention.
+9. 末尾重申：identity preservation (shortened form) + failure prevention.
 
-Use the selected duration's English range: 150–220 words for 6s, 190–270 for 10s, or 230–330 for 15s. Prefer one precise sentence per time segment. Avoid repeating the same global constraint in multiple places. For 短视频热舞, ensure the opening phrase contains a clear early hook and the final phrase ends near the opening energy/silhouette.
+Use the selected duration's English ranges: 150–220 words for 6s, 190–270 for 10s, or 230–330 for 15s (full version). Compact version: 55–75 for 6s, 60–80 for 10s, 65–85 for 15s. Prefer one precise sentence per time segment. Avoid repeating the same global constraint in multiple places. For 短视频热舞, ensure the opening phrase contains a clear early hook and the final phrase ends near the opening energy/silhouette.
 
-> - Vary sentence openings — do not start every phrase with "From X–Y seconds, she...". Use participial phrases, adverb-led clauses, or time-context openers.
-> - Use at least one style-matched connection word per timestamped phrase.
+> - Vary sentence openings — do not start every phrase with "From X–Y seconds, she...". Use narrative transitions: `She opens with...`, `Then she...`, `Moving into the middle...`, `In the final moments...`. Time segments are for internal choreographic planning only — the final prompt uses narrative sequencing.
+> - Use at least one style-matched connection word per sequential phrase.
 > - Diversify verbs — avoid overusing `changes` / `switches` / `does`.
 > - Weave preparation and recovery into the action phrases rather than listing them as detached sentences.
 > - The dynamic-contour sentence describes the WHOLE clip shape; do not restate the same idea inside the per-phrase descriptions.
@@ -617,7 +621,7 @@ Before returning the final prompt, verify all items:
 
 - [ ] Starts from the exact first frame and specifies one continuous take of the selected 6-, 10-, or 15-second duration.
 - [ ] Uses the selected style, audio mode, and duration.
-- [ ] Contains every timestamped phrase from exactly one matching duration profile.
+- [ ] Contains every sequential phrase from exactly one matching duration profile.
 - [ ] Contains one dynamic-contour sentence describing the overall energy shape of the clip.
 - [ ] Maintains a base groove between intentional accents.
 - [ ] Uses at least one signature move sequence from the selected archetype's vocabulary.
@@ -631,6 +635,14 @@ Before returning the final prompt, verify all items:
 - [ ] Preserves identity, clothing, and background.
 - [ ] Uses safe language (no anatomical-emphasis red flags).
 - [ ] Falls within the selected English range.
+- [ ] Compact version in 55-85 word range; full version in matching duration range.
+- [ ] Identity preservation appears at prompt position 1-2 and at the end.
+- [ ] Negative prompt includes universal + style + clothing layers.
+- [ ] Time segments converted to narrative sequencing in the final prompt (no "From X-Y seconds").
+- [ ] Background stability described (`background remains stable and unchanged`).
+- [ ] Cropped-frame prompts contain no meta-descriptions (e.g., "because the feet are cropped").
+- [ ] Music-sync mode does not imply the model generates real audio.
+- [ ] Chinese prompt labeled as "for review only".
 
 ### Archetype-specific (check the items for the selected archetype)
 
@@ -651,3 +663,36 @@ Before returning the final prompt, verify all items:
 - [ ] At least two vertical level changes.
 - [ ] Direction / angle changes serve a purpose (show line, create contrast, execute feature).
 - [ ] Sentence structure varies — not every phrase opens with "From X–Y seconds".
+
+## Generation Parameters Reference
+
+以下参数建议用于指导用户在生成平台上的设置。在每次回答的结尾独立输出。
+
+### 通用参数
+
+| 参数 | 范围 | 默认 | 说明 |
+|---|---|---|---|
+| Motion / FPS | 2-4 | 3 | 舞蹈动作幅度控制 |
+| CFG / Guidance | 5-8 | 6 | 提示词遵从度 |
+| Steps | 20-30 | 25 | 去噪步数 |
+
+### 按 Archetype 的参数建议
+
+| Archetype | Motion | CFG | 原因 |
+|---|---|---|---|
+| 弹性流行 / 短视频律动 | 3-4 | 5-6 | 高密度动作，低 CFG 防变形 |
+| 沉稳锐利 / 电音 | 2-3 | 6-7 | 有定格，motion 不宜高 |
+| 克制流动 | 2-3 | 6-7 | 流畅需要中等 motion |
+| 复古摇摆 | 2-3 | 6-7 | 中等 |
+| 松弛柔和 | 1-2 | 7-8 | 慢动作，高 CFG 保持清晰 |
+| 曲线展现 | 2-3 | 5-6 | 高风险，低 CFG 防变形 |
+
+### 故障排查参数调整
+
+| 问题 | 调整 |
+|---|---|
+| 肢体变形 | Motion ↓, CFG ↑ |
+| 动作不明显 | Motion ↑, CFG ↓ |
+| 面部变形 | Motion ↓, CFG ↑ |
+| 服装粘连 | Motion ↓, CFG ↓ |
+| 背景漂移 | Motion ↓ |

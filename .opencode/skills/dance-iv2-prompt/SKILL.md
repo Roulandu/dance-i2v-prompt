@@ -34,27 +34,32 @@ If the image is imperfect, briefly warn the user and adapt the choreography inst
 
 ### 2. Recommend styles
 
-Recommend 2–3 suitable styles with one-line reasons, then show the complete compact style list. Do not output a final prompt yet.
+Analyze the first frame and recommend 2–3 best-fit styles with one-line reasons. Then show the complete style list via a foldable `<details>` block so the user can browse all 17 styles if needed.
 
-| Style | Internal archetype | Character | Dynamic contour | Climax shape |
-|---|---|---|---|---|
-| 动感节奏 | 弹性流行 | energetic, rhythmic, versatile | low-start build → late acceleration → bright finish | final-phrase dense acceleration |
-| 曲线展现 | 克制流动 | very high dynamic energy silhouette and fabric motion with continuous body rolls, powerful hip drive and strong weight shifts that create clear curves; higher moderation risk; **never a slow style** | rising flow → mid body-roll peak → flowing finish | mid body-roll peak + long lines |
-| 可爱偶像 | 弹性流行 | cheerful, gesture-rich idol energy | light bouncy → mid cute-gesture buildup → playful finish | mid dense cute-gesture phrase |
-| 自信时尚 | 克制流动 | polished, precise, stylish | steady → mid angle/line showcase → crisp finish | mid line-display moment |
-| 街头酷感 | 沉稳锐利 | grounded, urban, sharp | build → heavy impact → hold → second impact → solid finish | mid planted stomp hit |
-| 俏皮活泼 | 弹性流行 | playful, quick, bright | bright steady → late acceleration → playful finish | final-phrase gesture acceleration |
-| 力量感 | 沉稳锐利 | weighted, decisive, impactful | escalating pressure → mid heavy burst → grounded finish | mid freeze hit |
-| 元气满满 | 弹性流行 | bright, bouncy, upward energy | high start → sustained bounce → late final surge | final-phrase overhead burst |
-| 韩系女团 | 弹性流行 | precise hand positions and clean accents | steady → mid point-choreo showcase → clean finish | mid hand-position sequence display |
-| 日系轻快 | 弹性流行 | light, buoyant, friendly | light buoyant → mid expansion → soft buoyant finish | mid expansive moment |
-| 冷艳气场 | 克制流动 | calm, controlled, cool | low steady → mid long-line display → cool finish | mid long-line hold |
-| 复古摇摆 | 复古摇摆 | shoulder-hip swing and vintage rhythm | continuous swing → turn showcase → return swing | three-step turn + shoulder-hip counter |
-| 电音律动 | 电音 | mechanical accents and stop-start energy | mechanical pulse → acceleration → dime-stop → restart explosion | dime-stop + sudden direction switch |
-| 甜美少女 | 弹性流行 | sweet expression and dense cute gestures | soft steady → mid sweet-gesture buildup → gentle finish | mid heart/face-frame gesture phrase |
-| 慵懒随性 | 松弛柔和 | relaxed groove; use only when requested | loose float → small swells → soft landing | gentle expansive moment |
-| 柔和节奏 | 松弛柔和 | fluid and soft; use only when requested | floating rise → mid flow peak → soft landing | mid flowing peak |
-| 短视频热舞 | 短视频律动 | supports 6s/10s/15s; 128–132 BPM dance-challenge groove, micro-hits, active expressions, locked front camera, strong early hook, loop-friendly ending | strong hook → build → dense micro-hits → loop return | opening hook + mid dense micro-hits |
+<details>
+<summary>查看全部 17 种风格</summary>
+
+| Style | Internal archetype | Character |
+|---|---|---|
+| 动感节奏 | 弹性流行 | energetic, rhythmic, versatile |
+| 曲线展现 | 克制流动 | very high dynamic energy silhouette and fabric motion with continuous body rolls, powerful hip drive and strong weight shifts that create clear curves; higher moderation risk; **never a slow style** |
+| 可爱偶像 | 弹性流行 | cheerful, gesture-rich idol energy |
+| 自信时尚 | 克制流动 | polished, precise, stylish |
+| 街头酷感 | 沉稳锐利 | grounded, urban, sharp |
+| 俏皮活泼 | 弹性流行 | playful, quick, bright |
+| 力量感 | 沉稳锐利 | weighted, decisive, impactful |
+| 元气满满 | 弹性流行 | bright, bouncy, upward energy |
+| 韩系女团 | 弹性流行 | precise hand positions and clean accents |
+| 日系轻快 | 弹性流行 | light, buoyant, friendly |
+| 冷艳气场 | 克制流动 | calm, controlled, cool |
+| 复古摇摆 | 复古摇摆 | shoulder-hip swing and vintage rhythm |
+| 电音律动 | 电音 | mechanical accents and stop-start energy |
+| 甜美少女 | 弹性流行 | sweet expression and dense cute gestures |
+| 慵懒随性 | 松弛柔和 | relaxed groove; use only when requested |
+| 柔和节奏 | 松弛柔和 | fluid and soft; use only when requested |
+| 短视频热舞 | 短视频律动 | supports 6s/10s/15s; 128–132 BPM dance-challenge groove, micro-hits, active expressions, locked front camera, strong early hook, loop-friendly ending |
+
+</details>
 
 Do not default to 慵懒随性 or 柔和节奏. Warn that 曲线展现 has a higher moderation risk and offer 自信时尚 or 冷艳气场 as safer substitutes.
 
@@ -62,7 +67,7 @@ Do not default to 慵懒随性 or 柔和节奏. Warn that 曲线展现 has a hig
 
 Ask the user to choose:
 
-1. a style, including a custom style if desired;
+1. a style (the user can pick from the recommended 2-3, or expand and pick any from the full 17-style list);
 2. an audio mode:
    - **音乐同步:** generate a matching 4/4 dance beat and synchronize hits, break, freeze, and restart to it;
    - **仅动作:** use an implied 4/4 pulse without requesting generated music;
@@ -78,9 +83,11 @@ Use the duration profile only as a time-segment skeleton (the phrase boundaries)
 
 Apply image-specific adaptations on top of the archetype structure.
 
+> **重要提示**：以下时间分段（如 0-2s、2-4s）是**编排顺序标记**，用于组织动作的先后关系和节奏递进，**不是模型精确执行的秒数**。I2V 模型按文本顺序生成动作序列，不进行精确计时。每个时间段的实际时长由模型动态决定，用户不应期望精确到秒的同步。在最终 prompt 中，时间分段应转换为叙事顺序词（`She opens with...`、`Then she...`、`In the final moments...`），不写精确秒数。
+
 Apply the matching duration profile:
 
-| Duration | Chronological phrases | Structural guide | English length |
+| Duration | Sequential phrases | Structural guide | English length |
 |---|---|---|---:|
 | 6s | `0–2s`, `2–4s`, `4–6s` | compact but readable; 1 strong structural beat + 1 clear motif reprise | 150–220 words |
 | 10s | `0–3s`, `3–6s`, `6–8s`, `8–10s` | full arc with clear build and payoff; 2 structural beats | 190–270 words |
@@ -90,7 +97,7 @@ Exact lower-body / upper-body / direction-change counts are no longer validated 
 
 Every final prompt must contain:
 - exactly one continuous take of the selected duration;
-- every chronological phrase from the matching duration profile;
+- every sequential phrase from the matching duration profile;
 - a continuous base groove outside intentional accents;
 - **one dynamic-contour sentence** describing the overall energy shape of the whole clip;
 - **at least one signature move sequence** from the selected archetype's movement vocabulary;
@@ -111,24 +118,50 @@ These are unified choreography phrases, not separate upper-body and lower-body i
 
 Allow one opening motif to return once near the end only when its direction, hand position, speed, level, or force changes. Ban exact repeated loops.
 
+### Attention Budget & Dual-Length Output
+
+I2V 模型的文本编码器（通常基于 CLIP）有效 attention 窗口约为 77 token（约 50-60 英文词）。超过此窗口的 token 会被截断或注意力衰减。为平衡编排完整性与生成质量，每个最终输出必须在同一代码块中提供两个版本：
+
+**精简版（Compact）**：将最关键指令压缩到有效 attention 窗口内。必须包含：
+- 身份保留 + 首帧锚定
+- 风格 + 时长
+- 音乐模式
+- 核心动作序列（每个时间段浓缩为 1 句）
+- 相机
+- 结尾保留重申
+
+**完整版（Full）**：保留全部编排细节，模型提取更多风格细节。
+
+| Duration | Compact words | Full words |
+|---|---:|---:|
+| 6s | 55–75 | 150–220 |
+| 10s | 60–80 | 190–270 |
+| 15s | 65–85 | 230–330 |
+
+精简版结构模板：
+```
+Using [image] as the exact first frame, preserving the exact face, body proportions, clothing, and background, create a continuous [N]s [style] dance. [Audio mode]. [Base groove in one clause]. [3-4 sequential action sentences, one per phrase]. [Camera]. Preserve the exact face, body proportions, clothing, and background.
+```
+
 ### 5. Write the final English prompt
 
-Target the English word range from the selected duration profile. Use this order:
+Target the English word range from the selected duration profile. Output must include both a compact version and a full version (see `### Attention Budget & Dual-Length Output` above). Use this order:
 
-1. exact-first-frame instruction and selected dance style;
+1. 先行锚定：exact-first-frame + identity preservation + style + duration;
 2. audio mode and rhythmic character;
 3. dynamic contour sentence (overall energy shape);
 4. continuous base groove;
-5. all duration-specific timestamped choreography phrases;
-6. weight, momentum, recovery, and clothing physics;
-7. facial expression and stable camera;
-8. preservation and concise failure-prevention constraints.
+5. all duration-specific sequential choreography phrases;
+6. weight, momentum, recovery, clothing physics, and facial expression;
+7. stable camera;
+8. failure-prevention constraints;
+9. 末尾重申：identity preservation (shortened form).
 
 Always begin with:
 
-`Using the provided image as the exact first frame, create a continuous [6/10/15]-second ...`
+`Using the provided image as the exact first frame, preserving the exact face, body proportions, clothing details, and background, create a continuous [6/10/15]-second ...`
 
-Always include:
+Always end with a shortened reaffirmation:
 
 `Preserve the exact face, body proportions, clothing details and background from the first frame.`
 
@@ -136,7 +169,28 @@ Use English only inside the English prompt. Do not include counts, validation co
 
 ## Rhythm modes
 
+### Groove 主导 vs Accent 主导
+
+I2V 模型在同时处理"持续流动"和"锐利停顿"时容易产生模糊的中间状态。根据所选风格，明确 prompt 的侧重点：
+
+| 主导策略 | 适用风格 | Prompt 策略 |
+|---|---|---|
+| **Groove 主导** | 弹性流行、克制流动、复古摇摆、松弛柔和、短视频律动、元气满满、俏皮活泼、韩系女团、日系轻快、甜美少女、柔和节奏、慵懒随性、自信时尚、冷艳气场 | 全文强调连续基底 groove，accent 描述为"groove 中的强调瞬间"而非"停顿"；使用 `while maintaining the groove` 结构 |
+| **Accent 主导** | 沉稳锐利、力量感、电音律动、街头酷感 | 全文强调停顿-重启的对比，groove 描述为"停顿之间的弹性连接"；使用 `stops on the beat, then restarts` 结构 |
+
+对 Groove 主导风格：
+- 将 "one-beat sharp freeze" 改为 "a sharp accent within the continuous groove" 或 "a brief emphasis without stopping the flow"
+- 将 "freeze" 改为 "elastic hold"（弹性流行）、"sustained peak"（克制流动）、"turn showcase"（复古摇摆）、"soft expansion"（松弛柔和）
+- 在 prompt 中明确 `the groove never stops, accents are layered on top`
+
+对 Accent 主导风格：
+- 保留 "one-beat sharp freeze"（沉稳锐利）、"dime-stop"（电音）
+- 确保 freeze 后紧跟 `rebounds immediately on the next beat`
+- 在 prompt 中明确 `the contrast between hit and release is the core identity`
+
 ### 音乐同步
+
+> **说明**：当前主流 I2V 模型（包括 Grok Imagine 1.5）**不生成真实音频**。以下"音乐同步"描述是**视觉节奏指令**——通过文字描述 beat 来引导模型生成有节奏感的视觉动作，而非实际的音画同步。如果平台支持音画同步生成，这些描述可能被模型用于音频生成参考；如果平台不支持，它们仅作为视觉节奏的文本引导。
 
 Describe a style-matched, clear 4/4 beat within the archetype tempo range. Bind movement accents to the kick or snare. For sharp/heavy archetypes (沉稳锐利, 力量感, 电音), include one short musical break that matches the sharp freeze, then restart the feet, knee rebound, and opposing hand gesture together on the next beat. For flowing/swing/soft archetypes (克制流动, 复古摇摆, 松弛柔和), shape the music to match a sustained peak, turn showcase, or expansive moment instead — no break, no freeze.
 
@@ -160,6 +214,36 @@ In both modes, introduce a perceptible variation every 1.5–2.5 seconds without
 - Never use whip pans, fast orbits, shaky handheld movement, aggressive push-ins, extreme close-ups, or camera bounce synchronized to jumps.
 - Keep the full body, hands, and feet visible throughout when the source frame contains them. If the source is cropped, preserve the widest stable source-compatible composition and state the limitation instead of forcing an abrupt reframing.
 
+## Generation Parameters
+
+提示词本身不控制生成参数，但以下建议可显著影响舞蹈类 I2V 的输出质量。在每次回答的结尾，作为独立章节输出对应的参数建议。
+
+### 通用参数
+
+| 参数 | 建议范围 | 说明 |
+|---|---|---|
+| Motion / FPS | 2–4 | 太低则动作僵硬，太高则肢体变形；舞蹈类建议 3–4 |
+| CFG / Guidance Scale | 5–8 | 6 是平衡点；动作密度高时降到 5–6 以降低变形风险；静态风格可到 7–8 |
+| Steps | 20–30 | 25 是平衡点；复杂编排可用 30 |
+
+### 风格参数微调
+
+| 风格类型 | Motion | CFG | 说明 |
+|---|---|---|---|
+| 弹性流行 / 短视频律动 / 元气满满 / 俏皮活泼 | 3–4 | 5–6 | 高密度动作需要更高 motion、更低 CFG 防变形 |
+| 沉稳锐利 / 力量感 / 电音律动 / 街头酷感 | 2–3 | 6–7 | 有定格需求，motion 不宜过高 |
+| 克制流动 / 自信时尚 / 冷艳气场 | 2–3 | 6–7 | 流畅动作需要中等 motion |
+| 复古摇摆 / 韩系女团 / 日系轻快 / 甜美少女 | 2–3 | 6–7 | 中等 |
+| 松弛柔和 / 柔和节奏 / 慵懒随性 | 1–2 | 7–8 | 慢动作需要低 motion、高 CFG 保持清晰度 |
+| 曲线展现 | 2–3 | 5–6 | 高风险风格，降低 CFG 防变形 |
+
+### 其他建议
+
+- 推荐使用 **固定 seed** 进行多次生成，便于对比和迭代
+- 如果肢体变形严重，优先降低 Motion 而非 CFG
+- 如果动作不够明显，优先提高 Motion 而非降低 CFG
+- 初次生成建议用推荐范围的中间值，根据结果迭代调整
+
 ## Identity, physics, and safety
 
 - Describe clothing bounce, flare, sway, sleeve lag, settling, and accessory inertia instead of anatomical emphasis.
@@ -167,19 +251,150 @@ In both modes, introduce a perceptible variation every 1.5–2.5 seconds without
 - For normal styles, avoid `waistline`, `chest line`, `cleavage`, `sexy`, `hot`, `seductive`, `pure desire`, heavy arching, or anatomy-focused curves.
 - For 曲线展现, use safe wording such as `graceful silhouette`, `natural S-shaped posture`, `soft curve created by weight shift`, `3/4 silhouette`, and `fabric following the movement`. Still avoid the high-risk terms above.
 - Keep feet grounded during weight transfer. Avoid foot sliding, teleporting steps, instant direction changes, rigid whole-body rotation, frozen limbs between actions, identical arm loops, and extra or distorted limbs.
+- Describe the background as stable and unchanged throughout the clip. If the source frame has clear structural elements (walls, doors, furniture), state `background remains stable and unchanged` in the prompt. Do not let background elements drift, warp, or shift with the dance motion.
+
+## Negative Prompt
+
+每个最终输出必须在同一个代码块内包含负向提示词（与正向 prompt 合并，用 `--- NEGATIVE ---` 分隔）。负向提示词分为三层，按所选的风格和首帧特征组合。
+
+### 通用层（所有风格必加）
+
+```
+distorted limbs, extra fingers, extra limbs, mutated hands, poorly drawn hands, poorly drawn face, bad anatomy, fused fingers, too many fingers, long neck, disfigured, ugly, deformed, blurry, low quality, watermark, text, signature, clone, duplicate, double body, foot sliding, floating feet, teleporting steps, rigid body rotation, frozen limbs, identical repeating motions, dead gaps, camera shake, whip pan, fast orbit, extreme close-up, body part out of frame, background warping, background shifting, background morphing, unstable background
+```
+
+### 风格层（按所选流派叠加）
+
+**弹性流行 / 元气满满 / 俏皮活泼 / 甜美少女 / 韩系女团 / 日系轻快:**
+```
+stiff posing, heavy stomps, slow motion, body rolls, dime-stop, rigid freeze, robotic, limp arms
+```
+
+**沉稳锐利 / 力量感 / 街头酷感:**
+```
+light bouncy hops, cute gestures, flowing body rolls, soft holds, floating steps, weak hits, limp arms
+```
+
+**克制流动 / 自信时尚 / 冷艳气场 / 曲线展现:**
+```
+sharp snaps, stomps, dime-stop, rigid freeze, bouncy hops, cute gestures, abrupt direction changes, stiff posing, spine distortion
+```
+
+**复古摇摆:**
+```
+sharp freeze, stomps, dime-stop, rigid straight lines, mechanical hits, body rolls, stiff posing, straight-line rigidity
+```
+
+**松弛柔和 / 柔和节奏 / 慵懒随性:**
+```
+stomps, sharp hits, freeze, bouncy hops, fast switches, mechanical movement, rigid poses, angular shapes, explosive motion
+```
+
+**电音律动:**
+```
+flowing sweeps, soft sways, bouncy hops, body rolls, smooth transitions, cute gestures, loose movement, limp arms
+```
+
+**短视频热舞:**
+```
+turns, 3/4 angle, side travel, long freezes, camera motion, slow movement, body rolls, off-frame hands, same expression throughout, duplicate phone, phone at face level after first second, static face
+```
+
+### 服装层（按首帧服装特征叠加）
+
+**长裙/阔腿裤:**
+```
+fabric collapse, fabric melting into legs, fabric merging with skin, stiff fabric, frozen hem, skirt disappearance
+```
+
+**高跟鞋:**
+```
+heel deformation, ankle twist, broken heel, foot sliding, heel separation
+```
+
+**宽松袖/长袖:**
+```
+sleeves merging with torso, frozen sleeves, sleeve disappearance, sleeve distortion
+```
+
+**配饰（项链/耳环/腰带等）:**
+```
+accessory disappearance, accessory morphing, accessory merging with body
+```
+
+### 组合规则
+
+从通用层 + 风格层 + 服装层中选取所有匹配项，用逗号连接为一行。不要分行，不要加序号。最终负向提示词放在与正向 prompt 同一代码块中，用 `--- NEGATIVE ---` 分隔。
 
 ## Output format
 
 After the user has selected the style, audio mode, and duration, answer in Chinese with:
 
 1. a short confirmation of style, audio mode, duration, image adaptations, movement focus, and camera direction;
-2. **英文提示词** in a copy-ready code block;
+2. **英文提示词** — 一个代码块，包含：
+   - `--- COMPACT ---` 精简版 prompt（55-85 词）
+   - `--- FULL ---` 完整版 prompt（150-330 词）
+   - `--- NEGATIVE ---` 负向提示词（通用层 + 风格层 + 服装层）
 3. **中文提示词** as a complete natural translation in a code block;
+
+   > **重要说明**：中文提示词是**审阅和编辑用的参考翻译**，帮助中文用户理解 prompt 的完整内容。**不建议直接用中文 prompt 生成视频**，原因如下：
+   > - 当前主流 I2V 模型（Grok Imagine 1.5、Runway、Kling 等）对英文 prompt 的理解精度远高于中文
+   > - 动作描述中的英文动作词汇（bounce、snap、glide、swing 等）在模型训练数据中对应更精确的视觉概念
+   > - 中文 prompt 可以用于中文优先的模型（如可灵），但此时需要调整词汇风格以匹配该模型的理解范式
+
 4. a short explanation of the dynamic contour, groove character, beat hits, the archetype's climax form (freeze-restart, body-roll peak, turn showcase, micro-hits, etc.), weight transfer, signature grammar choices, and safety adaptations; for 短视频热舞 also briefly note the early hook and loop-friendly ending;
 5. one concrete next adjustment, such as stronger footwork, denser hand gestures, a sharper pause, or another style;
-6. if the requested choreography is highly precise (exact teaching sequence, complex isolations that must be accurate, or multi-person formation that cannot tolerate error), add a brief note that pure text I2V has inherent limits and a motion-reference / performance-capture workflow would be more reliable when available.
+6. **生成参数建议** — 按 `## Generation Parameters` 章节输出 Motion、CFG、Steps 建议；
+7. if the requested choreography is highly precise (exact teaching sequence, complex isolations that must be accurate, or multi-person formation that cannot tolerate error), add a brief note that pure text I2V has inherent limits and a motion-reference / performance-capture workflow would be more reliable when available.
 
 The English version is the recommended generation prompt. The Chinese version is for review and editing.
+
+## Iteration Guide
+
+如果生成的视频出现以下问题，调整策略如下：
+
+### 肢体变形 / 多出一只手 / 腿弯曲异常
+1. 检查 Motion 参数是否过高，降低到 2
+2. 在 negative prompt 中增加 `extra limbs, mutated hands, bad anatomy`
+3. 减少 prompt 中的复杂肢体交叉动作（如交叉步、大幅度转身）
+4. 增加肢体对称性描述
+
+### 动作不明显 / 几乎不动
+1. 提高 Motion 参数到 4
+2. 降低 CFG 到 5–6
+3. 在 prompt 中增加更具体的方向性动词（left/right/forward/backward）
+4. 检查是否过度使用了 "subtle" "gentle" 等弱化词汇
+
+### 脚滑动 / 地面不稳
+1. 在 negative prompt 中增加 `foot sliding, floating feet, teleporting steps`
+2. 在 prompt 中增加 `grounded weight transfer, each step plants firmly`
+3. 减少 prompt 中的快速方向切换
+
+### 面部变形 / 身份丢失
+1. 确保 identity preservation 在 prompt 第 1-2 句
+2. 降低 Motion 到 2
+3. 提高 CFG 到 7–8
+4. 在 negative prompt 中增加 `face morphing, face deformation, different face`
+
+### 定格时间过长 / 像卡住
+1. 确保 freeze 描述中有明确的 `rebounds immediately on the next beat`
+2. 将 freeze 时长从 `one-beat` 改为 `half-beat` 或 `brief`
+3. 对于非沉稳锐利/电音风格，全部改为 Groove 主导策略
+
+### 服装与身体粘连
+1. 在 negative prompt 中增加 `fabric melting into skin, fabric collapse, stiff fabric`
+2. 在 prompt 中增加 `fabric trails behind, flares and settles naturally`
+3. 降低 CFG 到 5–6
+
+### 反复出现一模一样的动作段
+1. 在 prompt 中用具体位置变化打破循环（left→right→forward→back-left）
+2. 在 negative prompt 中增加 `exact loops, identical repeating motions`
+3. 确保 motif reprise 描述中有明确的变化（高度/方向/力度/速度）
+
+### 背景漂移或变形
+1. 在 negative prompt 中增加 `background warping, background shifting, background morphing`
+2. 在 prompt 中增加 `background remains stable and unchanged`
+3. 降低 Motion 到 2
 
 ## Anti-patterns
 
@@ -203,3 +418,8 @@ The English version is the recommended generation prompt. The Chinese version is
 - Using half-turn as the default feature move for every style.
 - Uniform action density across all phrases with no build, peak, or release.
 - Reusing the same 3–4 movement patterns for every style with only different adjectives.
+- Expecting the model to execute precise second-level timestamps — time markers are only for choreographic sequencing, not frame-accurate timing.
+- Omitting the negative prompt — negative prompts are a critical component of I2V quality.
+- Writing the identity preservation only at the end — it must appear at both the beginning (position 1-2) and the end of the prompt.
+- Implying the model generates real audio in music-sync mode — music descriptions are visual rhythm cues only.
+- Using meta-descriptions in the final prompt (e.g., "because the feet are cropped") — describe only visible actions, not the reasoning behind them.
