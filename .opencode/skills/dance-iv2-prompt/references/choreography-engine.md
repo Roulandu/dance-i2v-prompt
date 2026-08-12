@@ -23,7 +23,7 @@ Build the dance from six interacting layers rather than separate upper- and lowe
 1. **Base groove:** continuous knee rebound, grounded weight exchange, and subtle shoulder response.
 2. **Footwork path:** use the lower-body actions prioritized by the selected archetype structure profile.
 3. **Gesture path:** use the upper-body actions prioritized by the selected archetype structure profile.
-4. **Accent path:** at least two strong hits; use one freeze-restart event for standard styles or 2–3 sub-half-beat hit-and-release accents for 短视频热舞.
+4. **Accent path:** at least two strong hits; the accent form follows the archetype — one freeze-restart event for freeze-keeping archetypes (沉稳锐利, 力量感, 电音), sub-half-beat hit-and-release accents for 短视频律动, and climax accents shaped by the archetype structure profile for all others (bouncy elastic hold, sustained flow peak, turn showcase, soft expansive hold).
 5. **Momentum path:** preparation, force, follow-through, balance recovery, and fabric settling.
 6. **Dynamic contour:** the overall energy shape of the whole clip — build, peak, release, rest. Determined by the archetype structure profile, not by a uniform formula. Every prompt opens with one sentence describing the contour.
 
@@ -65,7 +65,7 @@ Select exactly one profile. Do not mix timestamp structures or structural beats 
 | 10s | `0–3s`, `3–6s`, `6–8s`, `8–10s` | 2 structural beats (build + payoff) | 190–270 words |
 | 15s | `0–4s`, `4–8s`, `8–12s`, `12–15s` | 2–3 structural beats + layered variation | 230–330 words |
 
-> **Duration profiles are time-segment skeletons only.** The phrase boundaries (above) define when each structural beat lands. The actual action density, energy level, and choreographic role of each phrase are set by the selected archetype's Structure Profile — do not impose a uniform per-phrase quota. For 6s, keep choreography compact but readable: approx **build 1 / peak 2 / settle 1** structure with no frantic action stacking.
+> **Duration profiles are time-segment skeletons only.** The phrase boundaries (above) define when each structural beat lands. The actual action density, energy level, and choreographic role of each phrase are set by the selected archetype's Structure Profile — do not impose a uniform per-phrase quota. For 6s, keep choreography compact but readable — roughly one build phrase, one peak phrase, and one settle phrase — with no frantic action stacking.
 
 For every duration, avoid a static pose before the first movement. The freeze is a choreographic accent, not a dead frame: the pose is sharp while breathing, expression, hair, and fabric remain physically alive.
 
@@ -193,6 +193,12 @@ Each archetype has its own dynamic contour, climax shape, freeze strategy, featu
 - **Rhythmic feel:** 128–132 BPM, bouncy, hit-and-release, front-facing only
 
 **Key rules (kept from the existing short-form spec):** completely locked camera, no turns, strong early hook within 1–1.5s, loop-friendly ending, facial expression as part of the choreography, lower the phone first for mirror-selfie sources.
+
+**Phrase-by-phrase structural role (15s):**
+- 0–4s — **Hook & establish:** explosive camera-directed point from the start, wide-stance rebound, establish the challenge groove and first micro-hit
+- 4–8s — **Sustain & density:** wide-stance groove with wrist flick / cheek-level gestures, cross-step + knee lift, second micro-hit with shoulder fists
+- 8–12s — **Build & facial play:** feet-together elastic rebounds, overhead arm into centered two-hand shape, alternating expressions, third micro-hit
+- 12–15s — **Reprise & loop return:** accelerate hand changes, reprise the opening open-palm motif at a new height, land the final micro-hit, hold a loop-friendly pose close to the opening silhouette
 
 ## Motion realism grammar
 
