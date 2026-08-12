@@ -12,10 +12,12 @@ Use this reference after the user has selected a style, audio mode, and supporte
 6. [Style archetypes](#style-archetypes)
 7. [Movement palette](#movement-palette)
 8. [High-Risk Movement Substitutions](#high-risk-movement-substitutions)
-9. [First-frame adaptations](#first-frame-adaptations)
-10. [Camera binding](#camera-binding)
-11. [Prompt assembly](#prompt-assembly)
-12. [Validation checklist](#validation-checklist)
+9. [Transition & Connection Vocabulary](#transition--connection-vocabulary)
+10. [First-frame adaptations](#first-frame-adaptations)
+11. [Camera binding](#camera-binding)
+12. [Spatial Design](#spatial-design)
+13. [Prompt assembly](#prompt-assembly)
+14. [Validation checklist](#validation-checklist)
 
 ## Core model
 
@@ -253,8 +255,9 @@ Request a clear style-matched 4/4 dance beat. Use the archetype tempo range as g
 Include:
 
 - `movement accents land clearly on the kick and snare`;
-- `a short musical break matches the one-beat sharp freeze`;
-- `on the next beat, the feet restart, knees rebound, and the opposite hand gesture fires together`.
+- for freeze-keeping archetypes (沉稳锐利, 力量感, 电音): `a short musical break matches the one-beat sharp freeze, then on the next beat the feet restart, knees rebound, and the opposite hand gesture fires together`;
+- for no-freeze archetypes (弹性流行, 克制流动, 复古摇摆, 松弛柔和): `the music shapes a sustained peak / turn showcase / expansive moment instead of a break, keeping the groove continuous`;
+- for 短视频热舞: `no musical break — bind 2–3 brief pose hits to kick/snare transients, each shorter than half a beat, released immediately back into the groove`.
 
 Do not describe unrelated dialogue, ambience, or cinematic sound effects that compete with the beat.
 
@@ -267,20 +270,20 @@ Do not mention generated music, soundtrack, sound, kick, or snare. Use:
 - `steady implied 4/4 pulse`;
 - `on the strong beat`;
 - `off-beat accent`;
-- `one-beat sharp freeze`;
-- `rebounds immediately on the next beat`.
+- for freeze-keeping archetypes: `one-beat sharp freeze` + `rebounds immediately on the next beat`;
+- for flowing/swing/soft archetypes: `sustained peak hold` (flowing), `continuous swing roll` (swing), `soft accent and release` (soft).
 
 For 短视频热舞, use `brief hit-and-release accent lasting less than half a beat` and state that the knee/hip pulse continues through the pose. Do not request a full freeze.
 
 ### Accent distribution
 
-| Duration | First hit | Off-beat variation | Standard-style freeze/restart or short-form micro-hit | Final accent |
+| Duration | First hit | Off-beat variation | Climax accent (archetype form) | Final accent |
 |---|---|---|---|---|
-| 6s | within 0–2s | within 2–4s | freeze near the end of 2–4s; restart at the start of 4–6s | within 4–6s |
-| 10s | within 0–3s | within 3–6s | within 6–8s | within 8–10s |
-| 15s | within 0–4s | within 4–8s | within 8–12s | within 12–15s |
+| 6s | within 0–2s | within 2–4s | freeze (2–4s) for sharp/heavy; peak/share/expansive form otherwise | within 4–6s |
+| 10s | within 0–3s | within 3–6s | within 6–8s: freeze for sharp/heavy, peak/showcase otherwise | within 8–10s |
+| 15s | within 0–4s | within 4–8s | within 8–12s: freeze for sharp/heavy, peak/showcase otherwise | within 12–15s |
 
-Do not write `keeps moving nonstop` because it conflicts with the planned freeze. Write `maintains the base groove between intentional beat accents`.
+Do not write `keeps moving nonstop` — it conflicts with the planned climax accent (a freeze for sharp/heavy archetypes, a sustained hold or peak for others). Write `maintains the base groove between intentional beat accents`.
 
 ## Style archetypes
 
@@ -475,6 +478,24 @@ Some movements frequently produce twisted limbs, sliding feet, distorted faces, 
 
 Use the substitution whenever the source frame or style makes the high-risk move unsafe. Adjust the substitute to the archetype's vocabulary (e.g., 克制流动 uses "Relevé-style heel raise", 电音 uses "step-turn-step", 弹性流行 uses "body-angle change").
 
+## Transition & Connection Vocabulary
+
+The connection words between actions carry half the style identity. Use the transition set matched to the selected archetype instead of generic "changes into". Each timestamped phrase should contain at least one style-matched connection word.
+
+| Connection type | Expressions | Applies to archetypes |
+|---|---|---|
+| Bouncy / elastic | `rebounds into`, `springs into`, `bounces through`, `bounces into` | 弹性流行, 元气满满, 俏皮活泼, 短视频律动 |
+| Weighted impact | `loads into`, `drives into`, `plants into`, `impacts into`, `recovers into` | 沉稳锐利, 力量感, 街头酷感 |
+| Flowing | `flows into`, `dissolves into`, `bleeds into`, `melts into`, `continues into`, `glides into` | 克制流动, 柔和节奏, 冷艳气场, 慵懒随性 |
+| Sharp / mechanical | `snaps into`, `locks into`, `cuts into`, `switches into`, `hits into` | 电音, 街头酷感, 力量感 |
+| Swing / circular | `rocks into`, `swings into`, `twists into`, `rolls into` | 复古摇摆, 慵懒随性 |
+| Generic (last resort) | `transitions into`, `changes into` | all styles — avoid where possible |
+
+Rules:
+- Pick the transition set from the selected archetype's row.
+- Use at least one style-matched transition per timestamped phrase.
+- `changes into` / `transitions into` are acceptable only as a last resort when no other word fits — prefer specificity.
+
 ## First-frame adaptations
 
 Adapt only what the image makes unsafe. Do not lower the overall sense of action.
@@ -540,42 +561,91 @@ Keep camera directions subordinate to choreography:
 - cropped source → preserve source-compatible framing rather than abruptly inventing a full-body composition.
 - short-form dance → completely locked original front-facing full-body framing; no drift, turn follow, arc, push, or orbit.
 
+## Spatial Design
+
+Choreography reads richer when it moves through vertical levels, floor patterns, and body angles with purpose. Do not use these to count or to "fill" a phrase — use them to give the dance shape.
+
+### Vertical levels
+
+- **High:** overhead reaches, raised arms, above-head shapes.
+- **Mid:** chest / shoulder / face level, front-of-body gestures (the default).
+- **Low:** near-hips, knee level, downward reach, low-center stance.
+
+**Rule:** vary at least two levels across the clip. Raise the level at the climax (peak energy), hold stable levels during low-energy groove phrases. Do not stay frozen at one level the whole time.
+
+### Floor patterns
+
+- Side-to-side lateral; diagonal travel; forward-back rock; V-shape (out then in); circular / arcing; in-place (no travel).
+
+**Rule:** use the archetype's preferred pattern (see Style vocabulary profiles): 弹性流行 lateral, 沉稳锐利 diagonal/lateral, 克制流动 arcing, 复古摇摆 circular/side-to-side, 松弛柔和 slow flowing, 电音 sudden changes, 短视频律动 in-place front-facing only.
+
+### Body angles
+
+- Front-facing; 3/4 angle; side profile; back-facing (rare).
+
+**Rule:** angle changes need a purpose — to show a line, create contrast, execute a turn feature, or face the camera for a gesture. Do not change angle just to add counts. Sharp styles snap angles; flowing styles drift through them; soft styles settle into them gradually.
+
 ## Prompt assembly
 
 Use this semantic order; write natural prose rather than headings if the result reads more smoothly:
 
 1. exact first frame + selected duration + selected style;
 2. music-sync or implied-pulse sentence;
-3. base groove sentence (prefer concrete action grammar such as low-center bounce, continuous knee rebound, or grounded groove rather than vague “dancing”);
-4. every timestamped phrase from the selected duration profile (bind upper/lower body and use precise terms from the Movement palette when the style matches);
-5. physical realism + clothing response;
-6. expression + camera;
-7. preservation + failure prevention.
+3. dynamic contour sentence (one sentence describing the clip's overall energy shape);
+4. base groove sentence (concrete action grammar — low-center bounce, continuous knee rebound, grounded groove — not vague "dancing");
+5. every timestamped phrase from the duration profile, each filled by the archetype's structural role and using style-matched connection words (bind upper and lower body);
+6. spatial design note (one or two clauses: level changes, angle purpose);
+7. physical realism + clothing response;
+8. expression + camera;
+9. preservation + failure prevention.
 
 Use the selected duration's English range: 150–220 words for 6s, 190–270 for 10s, or 230–330 for 15s. Prefer one precise sentence per time segment. Avoid repeating the same global constraint in multiple places. For 短视频热舞, ensure the opening phrase contains a clear early hook and the final phrase ends near the opening energy/silhouette.
+
+> - Vary sentence openings — do not start every phrase with "From X–Y seconds, she...". Use participial phrases, adverb-led clauses, or time-context openers.
+> - Use at least one style-matched connection word per timestamped phrase.
+> - Diversify verbs — avoid overusing `changes` / `switches` / `does`.
+> - Weave preparation and recovery into the action phrases rather than listing them as detached sentences.
+> - The dynamic-contour sentence describes the WHOLE clip shape; do not restate the same idea inside the per-phrase descriptions.
 
 ## Validation checklist
 
 Before returning the final prompt, verify all items:
 
+### Universal (all archetypes)
+
 - [ ] Starts from the exact first frame and specifies one continuous take of the selected 6-, 10-, or 15-second duration.
 - [ ] Uses the selected style, audio mode, and duration.
 - [ ] Contains every timestamped phrase from exactly one matching duration profile.
+- [ ] Contains one dynamic-contour sentence describing the overall energy shape of the clip.
 - [ ] Maintains a base groove between intentional accents.
-- [ ] Contains the selected profile's lower-body total: 3–4 for 6s, 4–6 for 10s, or 5–7 for 15s.
-- [ ] Contains the selected profile's upper-body total: 5–6 for 6s, 6–8 for 10s, or 8–10 for 15s.
-- [ ] Contains the selected profile's direction/angle total: 1–2 for 6s, 2 for 10s, or 2–3 for 15s.
-- [ ] Falls within the selected English range: 150–220 words for 6s, 190–270 for 10s, or 230–330 for 15s.
-- [ ] Counts turns, pivots, rebounds, rocks, and feature moves toward the lower-body total and counts every visible gesture state toward the upper-body total.
-- [ ] For 6s, follows the exact per-phrase budgets and does not add a second lower-body action during 4–6s.
-- [ ] Contains one safe feature move.
-- [ ] Contains at least two beat hits.
-- [ ] For standard styles, contains one one-beat freeze and explicit next-beat rebound/restart.
-- [ ] For 短视频热舞, contains 2–3 sub-half-beat hit-and-release accents, continuous knee/hip groove, no full freeze, no turn-based feature, a locked camera, a strong distinctive action within the first 1–1.5 seconds, and a final pose close in energy/silhouette to the opening for better loop potential.
-- [ ] Contains a varied motif reprise rather than an exact loop.
-- [ ] Binds upper and lower body within every phrase.
-- [ ] Describes preparation and recovery for turns, jumps, and sharp direction changes.
-- [ ] Describes grounded feet, knee cushioning, momentum, and fabric response.
+- [ ] Uses at least one signature move sequence from the selected archetype's vocabulary.
+- [ ] Has connective tissue between actions — transitions, weight transfers, preparations, recoveries — rather than disconnected pose stacking.
+- [ ] Contains at least two beat accents.
+- [ ] Has a clear feature / climax moment in the archetype's designated position.
+- [ ] Ends with a half-beat pose followed by a natural grounded settle.
+- [ ] Shows preparation, weight transfer, landing, follow-through, and recovery for major moves.
+- [ ] Describes outfit-specific fabric response.
 - [ ] Uses a stable source-compatible camera.
 - [ ] Preserves identity, clothing, and background.
-- [ ] Avoids unsafe anatomical emphasis and contradictory instructions.
+- [ ] Uses safe language (no anatomical-emphasis red flags).
+- [ ] Falls within the selected English range.
+
+### Archetype-specific (check the items for the selected archetype)
+
+- **弹性流行 / 元气 / 俏皮:** [ ] late acceleration / peak in the final phrase [ ] no full freeze — elastic hold instead [ ] uses bouncy/elastic transition words.
+- **沉稳锐利 / 力量感 / 街头酷感:** [ ] has one-beat sharp freeze + immediate rebound [ ] shows weighted / impact quality [ ] at least one planted hit.
+- **克制流动 / 自信时尚 / 冷艳 / 曲线:** [ ] no sharp freeze [ ] flowing transition words throughout [ ] has a body-roll or long-line peak.
+- **复古摇摆:** [ ] side-to-side swing never stops [ ] shoulder-hip counter-rhythm [ ] has a turn showcase [ ] no sharp freeze.
+- **松弛柔和 / 柔和 / 慵懒:** [ ] no sharp hits or freeze [ ] soft quality throughout [ ] has an expansive / soft-hold moment.
+- **电音:** [ ] has a dime-stop or mechanical freeze [ ] clear stop-start contrast [ ] hit-then-release pattern.
+- **短视频律动:** [ ] strong hook within 1–1.5s [ ] 2–3 sub-half-beat micro-hits [ ] no full freeze [ ] locked front camera [ ] loop-friendly ending.
+
+### Quality checks
+
+- [ ] Style-matched connection words used; `changes into` not overused.
+- [ ] No stacked disconnected poses — each action has preparation + execution + recovery.
+- [ ] High-risk movements avoided or used only in safe-substitution form.
+- [ ] Action density follows the archetype's structure profile, not a uniform pace.
+- [ ] At least two vertical level changes.
+- [ ] Direction / angle changes serve a purpose (show line, create contrast, execute feature).
+- [ ] Sentence structure varies — not every phrase opens with "From X–Y seconds".
