@@ -2,7 +2,9 @@
 
 > 为 Grok Imagine 1.5 图生视频（Image-to-Video）生成高密度、卡点驱动的 6 / 10 / 15 秒跳舞视频提示词。提供可直接使用的英文提示词，并附完整中文翻译。
 
-本项目是一个 [opencode](https://opencode.ai) 技能（Skill）。当你提供一张**首帧图片**并请求生成跳舞视频提示词时，它会：
+本项目是一个同时兼容 **Codex** 与 [OpenCode](https://opencode.ai) 的 Agent Skill。两者都会从 `.agents/skills` 自动发现它。
+
+当你提供一张**首帧图片**并请求生成跳舞视频提示词时，它会：
 
 - 分析首帧的可用性（肢体是否完整可见、遮挡、留白、服装、场景等）并给出适配建议；
 - 推荐合适风格与安全替代方案；
@@ -25,45 +27,58 @@
 
 ```
 dance-i2v-prompt
-├── .opencode
-│   ├── package.json / package-lock.json   # 插件依赖
+├── .agents
 │   └── skills
-│       └── dance-iv2-prompt               # 技能本体（可复制安装）
-│           ├── SKILL.md                   # 技能主文件与工作流
+│       └── dance-i2v-prompt
+│           ├── SKILL.md                    # 技能主文件与工作流
+│           ├── agents
+│           │   └── openai.yaml             # Codex UI 元数据
 │           └── references
-│               ├── choreography-engine.md # 编舞引擎：时长配置、动作库、风格原型、校验清单
-│               └── prompt-examples.md     # 各风格/音频模式的示例提示词
+│               ├── choreography-engine.md  # 编舞引擎：时长配置、动作库、风格原型、校验清单
+│               └── prompt-examples.md      # 各风格/音频模式的示例提示词
 ├── LICENSE
 └── README.md
 ```
 
 ## 安装与使用
 
-### 1. 安装 opencode
+### 仓库级使用
 
-请先安装 [opencode](https://opencode.ai)。
+本仓库已将 Skill 放在 `.agents/skills/dance-i2v-prompt`。从仓库根目录或其子目录启动 Codex / OpenCode 时，它会被自动发现，无需安装额外依赖。
 
-### 2. 安装技能
+### 全局安装
 
-将 `dance-iv2-prompt` 文件夹复制到你的技能目录：
+如果希望在其他项目中使用，将 Skill 文件夹复制到两者共用的用户级目录：
 
-- 项目级：`<你的项目>/.opencode/skills/`
-- 全局：`~/.config/opencode/skills/`
+- 源目录：`.agents/skills/dance-i2v-prompt`
+- 全局目录：`~/.agents/skills/dance-i2v-prompt`
 
 ```bash
-# 示例：复制到全局技能目录
-cp -r .opencode/skills/dance-iv2-prompt ~/.config/opencode/skills/
+# macOS / Linux
+mkdir -p ~/.agents/skills
+cp -r .agents/skills/dance-i2v-prompt ~/.agents/skills/
 ```
 
-如需作为插件使用其中的依赖，可在 `package.json` 声明 `@opencode-ai/plugin` 后执行依赖安装。
+```powershell
+# Windows PowerShell
+New-Item -ItemType Directory -Force "$HOME/.agents/skills" | Out-Null
+Copy-Item -Recurse ".agents/skills/dance-i2v-prompt" "$HOME/.agents/skills/"
+```
 
-### 3. 使用
+### 使用流程
 
-在 opencode 中向助手提供一张**首帧图片**，并说类似：
+1. 在 Codex 或 OpenCode 中提供或明确引用一张**首帧图片**。
+2. 请求生成跳舞视频提示词；Skill 会先分析图片并推荐风格。
+3. 选择**风格、音频模式（音乐同步/仅动作）和时长（6/10/15 秒）**。
+4. 获取可直接复制的英文提示词、完整中文翻译和后续调整建议。
+
+Codex 中可使用 `$dance-i2v-prompt` 显式调用：
+
+> 使用 $dance-i2v-prompt 根据这张首帧图生成一个 10 秒的卡点跳舞视频提示词。
+
+OpenCode 中也可直接提出匹配请求，让它自动加载 Skill：
 
 > “根据这张首帧图，生成一个 6 秒的卡点跳舞视频提示词。”
-
-助手会引导你依次选择**风格、音频模式（音乐同步/仅动作）、时长（6/10/15 秒）**，然后输出可直接复制的英文提示词与中文翻译，并给出下一步调整建议。
 
 ## 特性
 

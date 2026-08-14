@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dance I2V Prompt"
+  short_description: "为 Grok Imagine 1.5 生成双语卡点舞蹈 I2V 提示词"
+  default_prompt: "使用 $dance-i2v-prompt 根据我提供的首帧图片生成 10 秒卡点舞蹈视频提示词。"
